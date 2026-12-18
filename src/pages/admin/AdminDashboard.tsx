@@ -4,6 +4,7 @@ import { getStoredProjects, saveProjects } from "@/lib/adminStorage";
 import type { ProjectDataInterface } from "@/lib/projectData";
 import { ProjectForm } from "@/components/admin/ProjectForm";
 import { HeroCarouselSection } from "@/components/admin/HeroCarouselSection";
+import { GalleryAdminSection } from "@/components/admin/GalleryAdminSection";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -104,6 +105,8 @@ const AdminDashboard = () => {
         )}
 
         <HeroCarouselSection />
+
+        <GalleryAdminSection />
 
         <div className="space-y-4">
           <h2 className="text-lg font-semibold">Your Projects</h2>

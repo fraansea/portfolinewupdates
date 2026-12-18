@@ -2,8 +2,17 @@ import type { ProjectDataInterface } from "./projectData";
 import { saveFile } from "./fileStorage";
 import { savePortfolioDataToFile } from "./portfolioDataFile";
 
+export type GalleryCategoryType = "Photography" | "Design";
+
+export interface GalleryImageItem {
+  id: string;
+  src: string;
+  category: GalleryCategoryType;
+}
+
 const PROJECTS_STORAGE_KEY = "portfolio_admin_projects";
 const HERO_CAROUSEL_STORAGE_KEY = "portfolio_hero_carousel_images";
+const GALLERY_STORAGE_KEY = "portfolio_gallery_images";
 
 export const getStoredProjects = (): ProjectDataInterface[] => {
   try {
@@ -17,7 +26,10 @@ export const getStoredProjects = (): ProjectDataInterface[] => {
   return [];
 };
 
-export const saveProjects = (projects: ProjectDataInterface[]): void => {
+export const saveProjects = (
+  projects: ProjectDataInterface[],
+  persistToFile = true
+): void => {
   try {
     const json = JSON.stringify(projects);
     localStorage.setItem(PROJECTS_STORAGE_KEY, json);
@@ -25,7 +37,13 @@ export const saveProjects = (projects: ProjectDataInterface[]): void => {
     if (!readBack || readBack !== json) {
       throw new Error("Save verification failed");
     }
-    savePortfolioDataToFile(getStoredProjects(), getHeroCarouselImages()).catch(() => {});
+    if (persistToFile) {
+      savePortfolioDataToFile(
+        getStoredProjects(),
+        getHeroCarouselImages(),
+        getGalleryImages()
+      ).catch(() => {});
+    }
   } catch (e) {
     if (e instanceof DOMException && e.name === "QuotaExceededError") {
       throw new Error("Storage full. Try removing some images or use smaller files.");
@@ -48,7 +66,10 @@ export const getHeroCarouselImages = (): string[] => {
   return [];
 };
 
-export const saveHeroCarouselImages = (images: string[]): void => {
+export const saveHeroCarouselImages = (
+  images: string[],
+  persistToFile = true
+): void => {
   try {
     const json = JSON.stringify(images);
     localStorage.setItem(HERO_CAROUSEL_STORAGE_KEY, json);
@@ -56,13 +77,63 @@ export const saveHeroCarouselImages = (images: string[]): void => {
     if (!readBack || readBack !== json) {
       throw new Error("Save verification failed");
     }
-    savePortfolioDataToFile(getStoredProjects(), getHeroCarouselImages()).catch(() => {});
+    if (persistToFile) {
+      savePortfolioDataToFile(
+        getStoredProjects(),
+        getHeroCarouselImages(),
+        getGalleryImages()
+      ).catch(() => {});
+    }
   } catch (e) {
     if (e instanceof DOMException && e.name === "QuotaExceededError") {
       throw new Error("Storage full. Try smaller images or remove some carousel images.");
     }
     throw e;
   }
+};
+
+/** Gallery page images */
+export const getGalleryImages = (): GalleryImageItem[] => {
+  try {
+    const stored = localStorage.getItem(GALLERY_STORAGE_KEY);
+    if (stored) {
+      const parsed = JSON.parse(stored);
+      return Array.isArray(parsed) ? parsed : [];
+    }
+  } catch (e) {
+    console.error("Failed to parse gallery images:", e);
+  }
+  return [];
+};
+
+export const saveGalleryImages = (
+  images: GalleryImageItem[],
+  persistToFile = true
+): void => {
+  try {
+    const json = JSON.stringify(images);
+    localStorage.setItem(GALLERY_STORAGE_KEY, json);
+    const readBack = localStorage.getItem(GALLERY_STORAGE_KEY);
+    if (!readBack || readBack !== json) {
+      throw new Error("Save verification failed");
+    }
+    if (persistToFile) {
+      savePortfolioDataToFile(
+        getStoredProjects(),
+        getHeroCarouselImages(),
+        getGalleryImages()
+      ).catch(() => {});
+    }
+  } catch (e) {
+    if (e instanceof DOMException && e.name === "QuotaExceededError") {
+      throw new Error("Storage full. Try smaller images or remove some gallery images.");
+    }
+    throw e;
+  }
+};
+
+export const generateGalleryId = (): string => {
+  return `gallery_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
 };
 
 export const generateId = (): string => {

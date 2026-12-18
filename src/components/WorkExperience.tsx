@@ -53,6 +53,18 @@ export const WorkExperience: React.FC = () => {
           <div className="hidden grid-cols-3 gap-x-12 gap-y-6 md:grid">
             {/* Row 1 */}
             <div className="flex items-center justify-center font-manrope text-[24px] font-normal text-[rgba(179,179,179,1)]">
+              May 2025 - Present
+            </div>
+            <div className="flex items-center justify-center text-center font-manrope text-[24px] font-normal text-[rgba(90,90,90,1)]">
+              Freelance Product Designer
+            </div>
+            <div className="flex items-center justify-center">
+              <div className="flex items-center justify-center gap-2 rounded-[10px] border border-black/10 bg-neutral-100 px-2.5 py-1">
+                <p className="text-base text-zinc-700">Independent</p>
+              </div>
+            </div>
+            {/* Row 2 */}
+            <div className="flex items-center justify-center font-manrope text-[24px] font-normal text-[rgba(179,179,179,1)]">
               Mar 2025 - Present
             </div>
             <div className="flex items-center justify-center font-manrope text-[24px] font-normal text-[rgba(90,90,90,1)]">
@@ -85,6 +97,20 @@ export const WorkExperience: React.FC = () => {
           {/* Mobile stacked */}
           <div className="flex flex-col gap-8 md:hidden">
             {/* Row 1 */}
+            <div className="flex flex-col items-center gap-1">
+              <div className="font-manrope text-[20px] font-normal text-[rgba(179,179,179,1)]">
+                May 2025 - Present
+              </div>
+              <div className="font-manrope text-[20px] font-normal text-[rgba(90,90,90,1)]">
+                Freelance Product Designer
+              </div>
+              <div className="mt-2">
+                <div className="flex items-center justify-center gap-2 rounded-[10px] border border-black/10 bg-neutral-100 px-2.5 py-1">
+                  <p className="text-base text-zinc-700">Independent</p>
+                </div>
+              </div>
+            </div>
+            {/* Row 2 */}
             <div className="flex flex-col items-center gap-1">
               <div className="font-manrope text-[20px] font-normal text-[rgba(179,179,179,1)]">
                 Mar 2025 - Present

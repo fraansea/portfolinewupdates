@@ -4,6 +4,7 @@ import "./index.css";
 import { seedProjectsIfEmpty } from "@/lib/projectData";
 import {
   getHeroCarouselImages,
+  saveGalleryImages,
   saveHeroCarouselImages,
   saveProjects,
 } from "@/lib/adminStorage";
@@ -13,10 +14,13 @@ async function init() {
   const fileData = await loadPortfolioDataFromFile();
   if (fileData) {
     if (fileData.projects.length > 0) {
-      saveProjects(fileData.projects);
+      saveProjects(fileData.projects, false);
     }
     if (fileData.heroCarouselImages.length > 0) {
-      saveHeroCarouselImages(fileData.heroCarouselImages);
+      saveHeroCarouselImages(fileData.heroCarouselImages, false);
+    }
+    if (Array.isArray(fileData.galleryImages) && fileData.galleryImages.length > 0) {
+      saveGalleryImages(fileData.galleryImages, false);
     }
   }
   seedProjectsIfEmpty();

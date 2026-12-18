@@ -5,11 +5,13 @@
  */
 
 import type { ProjectDataInterface } from "./projectData";
+import type { GalleryImageItem } from "./adminStorage";
 import { inlineAllStoredImages } from "./fileStorage";
 
 export interface PortfolioDataFile {
   projects: ProjectDataInterface[];
   heroCarouselImages: string[];
+  galleryImages?: GalleryImageItem[];
 }
 
 export async function loadPortfolioDataFromFile(): Promise<PortfolioDataFile | null> {
@@ -34,14 +36,21 @@ export async function loadPortfolioDataFromFile(): Promise<PortfolioDataFile | n
  */
 export async function savePortfolioDataToFile(
   projects: ProjectDataInterface[],
-  heroCarouselImages: string[]
+  heroCarouselImages: string[],
+  galleryImages?: GalleryImageItem[]
 ): Promise<boolean> {
   try {
     const inlinedProjects = (await inlineAllStoredImages(projects)) as ProjectDataInterface[];
     const inlinedCarousel = (await inlineAllStoredImages(heroCarouselImages)) as string[];
+    const inlinedGallery = galleryImages
+      ? ((await inlineAllStoredImages(galleryImages)) as GalleryImageItem[])
+      : undefined;
     const data: PortfolioDataFile = {
       projects: inlinedProjects,
       heroCarouselImages: inlinedCarousel,
+      ...(inlinedGallery && inlinedGallery.length > 0
+        ? { galleryImages: inlinedGallery }
+        : {}),
     };
     const base = import.meta.env.BASE_URL || "/";
     const res = await fetch(`${base}api/save-portfolio-data`, {

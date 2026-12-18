@@ -48,8 +48,8 @@ export const Hero: React.FC = () => {
         Product Designer
       </h1>
       <p className="mt-4 max-w-xs font-manrope text-base font-normal leading-snug tracking-wide text-zinc-600 sm:mt-5 sm:max-w-full sm:text-lg md:w-1/2">
-        Crafting seamless experiences and bold visuals. College student by day,
-        creative thinker, and aspiring innovator by night.
+        Crafting seamless experiences and bold visuals. B.Tech graduate,
+        creative thinker, and aspiring innovator.
       </p>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
@@ -57,7 +57,7 @@ export const Hero: React.FC = () => {
             type="button"
             className="mt-8 w-full max-w-xs rounded-2xl bg-black px-8 py-4 font-manrope text-lg font-medium text-white transition-colors hover:bg-zinc-800 sm:mt-[26px] sm:max-w-fit"
           >
-            Download Me
+            Resume
           </button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="center" className="min-w-[180px]">
@@ -75,12 +75,6 @@ export const Hero: React.FC = () => {
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
-      <div className="mt-5 flex w-full items-center justify-center sm:mt-4">
-        <div className="flex w-full max-w-xs items-center gap-2 rounded-full bg-green-100 px-6 py-3 font-manrope text-base font-medium text-green-700 sm:max-w-fit">
-          <span className="inline-block h-3 w-3 rounded-full bg-green-500"></span>
-          <span>Available for new project</span>
-        </div>
-      </div>
       {/* Carousel for project containers */}
       <div className="mt-16 w-full max-w-6xl">
         {(() => {

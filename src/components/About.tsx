@@ -10,8 +10,8 @@ export const About: React.FC = () => {
         About
       </h2>
       <p className="mx-auto mb-8 max-w-2xl font-manrope text-xl font-normal leading-8 tracking-wide text-zinc-600">
-        I'm Francis Gigi, a designer, coder, and photography lover. I'm a
-        Computer Science student at Christ College of Engineering. I enjoy
+        I'm Francis Gigi, a designer, coder, and photography lover. I hold a
+        B.Tech in Computer Science from Christ College of Engineering. I enjoy
         building creative projects and exploring new ideas in tech, design, and
         photography.
       </p>
