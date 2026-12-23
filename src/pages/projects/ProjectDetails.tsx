@@ -1,10 +1,16 @@
 import { ProjectHero } from "@/components/projects/ProjectHero";
 import { ProjectSection } from "@/components/projects/ProjectSection";
+import { FunctionWorldCaseStudy } from "./FunctionWorldCaseStudy";
+import { ServEaseCaseStudy } from "./ServEaseCaseStudy";
+import { StudioAoiCaseStudy } from "./StudioAoiCaseStudy";
 import { getProjects } from "@/lib/projectData";
 import { useParams } from "react-router-dom";
 import NotFound from "../NotFound";
 const ProjectDetails = () => {
   const { id } = useParams<{ id: string }>();
+  if (id === "function-world") return <FunctionWorldCaseStudy />;
+  if (id === "project_1771084172113_obj8ikw") return <ServEaseCaseStudy />;
+  if (id === "studioaoi") return <StudioAoiCaseStudy />;
   const project = getProjects().find((project) => project.id == id);
   if (!project) return <NotFound />;
   return (
