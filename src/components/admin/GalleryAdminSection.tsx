@@ -183,6 +183,8 @@ export const GalleryAdminSection: React.FC = () => {
                   <StoredImage
                     src={item.src}
                     alt={`Gallery ${i + 1}`}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover"
                   />
                   <Button

@@ -137,43 +137,29 @@ export const Gallery: React.FC = () => {
         })}
       </div>
 
-      {/* Image-only bento grid */}
-      <div className="mt-12 grid w-full grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-12">
-        {filteredItems.map((item, idx) => {
-          const isWideFeature =
-            activeCategory === "All" && item.src === "/three.png";
-          const frameClass = isWideFeature
-            ? "aspect-[16/9]"
-            : item.category === "Photography"
-              ? "aspect-[4/5]"
-              : "aspect-[4/3]";
-
-          return (
-            <article
-              key={item.id}
-              className={`group relative overflow-hidden rounded-[22px] border border-[rgba(0,0,0,0.08)] bg-neutral-100 ${
-                isWideFeature ? "md:col-span-12" : "md:col-span-6"
-              }`}
+      {/* Image-only masonry grid */}
+      <div className="mt-12 w-full columns-1 gap-4 sm:columns-2 lg:columns-3">
+        {filteredItems.map((item, idx) => (
+          <article
+            key={item.id}
+            className="group relative mb-4 break-inside-avoid overflow-hidden rounded-[20px] border border-[rgba(0,0,0,0.08)] bg-neutral-100"
+          >
+            <button
+              type="button"
+              onClick={() => setSelectedIndex(idx)}
+              className="block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2"
+              aria-label={`Open gallery image ${idx + 1} in full view`}
             >
-              <button
-                type="button"
-                onClick={() => setSelectedIndex(idx)}
-                className="block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2"
-                aria-label={`Open gallery image ${idx + 1} in full view`}
-              >
-                <div
-                  className={`relative w-full overflow-hidden bg-neutral-100 ${frameClass}`}
-                >
-                  <StoredImage
-                    src={item.src}
-                    alt={`Gallery image ${idx + 1}`}
-                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                  />
-                </div>
-              </button>
-            </article>
-          );
-        })}
+              <StoredImage
+                src={item.src}
+                alt={`Gallery image ${idx + 1}`}
+                loading="lazy"
+                decoding="async"
+                className="block h-auto w-full transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+              />
+            </button>
+          </article>
+        ))}
       </div>
 
       {/* Subtle Instagram footer strip */}

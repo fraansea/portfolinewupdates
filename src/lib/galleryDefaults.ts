@@ -1,6 +1,8 @@
 import type { GalleryImageItem } from "./adminStorage";
 import { getProjects } from "./projectData";
 
+const PORTFOLIO_PHOTO_COUNT = 96;
+
 export function getDefaultGalleryImages(): GalleryImageItem[] {
   const projects = getProjects();
   const servease = projects.find((p) => p.title.toLowerCase() === "servease");
@@ -29,6 +31,15 @@ export function getDefaultGalleryImages(): GalleryImageItem[] {
       id: "design-punarjani",
       src: punarjani.titleImageUrl,
       category: "Design",
+    });
+  }
+
+  for (let i = 1; i <= PORTFOLIO_PHOTO_COUNT; i++) {
+    const num = String(i).padStart(2, "0");
+    items.push({
+      id: `photo-work-${num}`,
+      src: `/gallery/work-${num}.jpg`,
+      category: "Photography",
     });
   }
 
