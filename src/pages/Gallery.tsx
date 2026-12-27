@@ -1,24 +1,20 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, Instagram, X } from "lucide-react";
 import { getGalleryImages, type GalleryImageItem } from "@/lib/adminStorage";
 import { getDefaultGalleryImages } from "@/lib/galleryDefaults";
 import { StoredImage } from "@/components/StoredImage";
 
-type GalleryCategory = "All" | "Photography" | "Design";
-
 const INSTAGRAM_URL =
   "https://www.instagram.com/fraansea?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==";
 
-const CATEGORIES: GalleryCategory[] = ["All", "Photography", "Design"];
-
 function loadItems(): GalleryImageItem[] {
   const stored = getGalleryImages();
-  return stored.length > 0 ? stored : getDefaultGalleryImages();
+  const source = stored.length > 0 ? stored : getDefaultGalleryImages();
+  return source.filter((item) => item.category === "Photography");
 }
 
 export const Gallery: React.FC = () => {
   const [items, setItems] = useState<GalleryImageItem[]>(() => loadItems());
-  const [activeCategory, setActiveCategory] = useState<GalleryCategory>("All");
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
   useEffect(() => {
@@ -31,19 +27,7 @@ export const Gallery: React.FC = () => {
     };
   }, []);
 
-  const filteredItems = useMemo(() => {
-    if (activeCategory === "All") return items;
-    return items.filter((item) => item.category === activeCategory);
-  }, [activeCategory, items]);
-
-  const counts = useMemo(
-    () => ({
-      All: items.length,
-      Photography: items.filter((i) => i.category === "Photography").length,
-      Design: items.filter((i) => i.category === "Design").length,
-    }),
-    [items],
-  );
+  const filteredItems = items;
 
   const activeItem =
     selectedIndex !== null ? filteredItems[selectedIndex] ?? null : null;
@@ -80,61 +64,25 @@ export const Gallery: React.FC = () => {
     };
   }, [selectedIndex, closeLightbox, showPrev, showNext]);
 
-  useEffect(() => {
-    setSelectedIndex(null);
-  }, [activeCategory]);
-
   return (
-    <section
-      className="flex w-full flex-col items-center px-4 pb-16 pt-12 sm:px-8 md:px-12"
-      data-aos="fade-up"
-    >
+    <section className="mx-auto flex w-full max-w-[1296px] flex-col items-center px-5 pb-20 pt-14 sm:px-8 lg:pt-20">
       {/* Header */}
       <div className="flex max-w-xl flex-col items-center text-center">
-        <span className="rounded-full border border-[rgba(0,0,0,0.08)] bg-[rgba(242,242,242,0.8)] px-4 py-1.5 font-manrope text-xs font-medium uppercase tracking-[0.14em] text-zinc-600">
-          Visual Archive
-        </span>
-        <h1 className="mt-5 font-manrope text-[2.2rem] font-extrabold leading-tight tracking-[-0.03em] text-black sm:text-[42px]">
+        <span className="folia-eyebrow">Visual Archive</span>
+        <h1 className="mt-4 font-serif text-[clamp(42px,5vw,64px)] font-light leading-[1.03] tracking-[-0.03em] text-[#16161A]">
           Gallery
         </h1>
-        <p className="mt-3 font-manrope text-base font-normal leading-relaxed text-zinc-600 sm:text-lg">
-          Frames from behind the lens alongside interface shots and design
-          explorations.
+        <p className="mt-3 font-sans text-[15.5px] font-normal leading-relaxed text-[#5C5B63]">
+          Frames from behind the lens.
         </p>
       </div>
 
-      {/* Category filter bar */}
-      <div
-        className="mt-9 flex flex-wrap items-center justify-center gap-2 rounded-full border border-[rgba(0,0,0,0.08)] bg-neutral-50 p-1.5"
-        role="tablist"
-        aria-label="Filter gallery by category"
-      >
-        {CATEGORIES.map((category) => {
-          const isActive = activeCategory === category;
-          return (
-            <button
-              key={category}
-              type="button"
-              role="tab"
-              aria-selected={isActive}
-              onClick={() => setActiveCategory(category)}
-              className={`flex items-center gap-2 rounded-full px-5 py-2 font-manrope text-sm font-medium transition-all ${
-                isActive
-                  ? "bg-black text-white shadow-sm"
-                  : "text-zinc-600 hover:bg-white hover:text-black"
-              }`}
-            >
-              <span>{category}</span>
-              <span
-                className={`text-xs ${
-                  isActive ? "text-zinc-300" : "text-zinc-400"
-                }`}
-              >
-                {counts[category]}
-              </span>
-            </button>
-          );
-        })}
+      {/* Category pill */}
+      <div className="mt-8 flex flex-wrap items-center justify-center rounded-full border border-[rgba(22,22,26,0.12)] bg-[#FBFAF7] p-1.5">
+        <span className="flex items-center gap-2 rounded-full bg-[#9B1C31] px-5 py-2 font-sans text-[13px] font-medium text-[#FBFAF7]">
+          <span>Photography</span>
+          <span className="text-xs text-[#F0D3A6]">{filteredItems.length}</span>
+        </span>
       </div>
 
       {/* Image-only masonry grid */}
@@ -142,12 +90,12 @@ export const Gallery: React.FC = () => {
         {filteredItems.map((item, idx) => (
           <article
             key={item.id}
-            className="group relative mb-4 break-inside-avoid overflow-hidden rounded-[20px] border border-[rgba(0,0,0,0.08)] bg-neutral-100"
+            className="group relative mb-4 break-inside-avoid overflow-hidden rounded-[12px] border border-[rgba(22,22,26,0.1)] bg-[#F6F4EF]"
           >
             <button
               type="button"
               onClick={() => setSelectedIndex(idx)}
-              className="block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2"
+              className="block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9B1C31] focus-visible:ring-offset-2"
               aria-label={`Open gallery image ${idx + 1} in full view`}
             >
               <StoredImage
@@ -163,12 +111,12 @@ export const Gallery: React.FC = () => {
       </div>
 
       {/* Subtle Instagram footer strip */}
-      <div className="mt-14 flex w-full flex-col items-center justify-between gap-4 rounded-[22px] border border-[rgba(0,0,0,0.08)] bg-neutral-50 px-6 py-6 text-center sm:flex-row sm:text-left">
+      <div className="mt-14 flex w-full flex-col items-center justify-between gap-4 rounded-[12px] border border-[rgba(22,22,26,0.1)] bg-[#FBFAF7] px-6 py-6 text-center sm:flex-row sm:text-left">
         <div>
-          <p className="font-manrope text-base font-semibold text-black">
+          <p className="font-serif text-[22px] font-light text-[#16161A]">
             More coming soon
           </p>
-          <p className="mt-1 font-manrope text-sm text-zinc-600">
+          <p className="mt-1 font-sans text-[13.5px] text-[#5C5B63]">
             See recent photography &amp; visual experiments on Instagram.
           </p>
         </div>
@@ -176,7 +124,7 @@ export const Gallery: React.FC = () => {
           href={INSTAGRAM_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded-full bg-black px-5 py-2.5 font-manrope text-sm font-medium text-white transition-colors hover:bg-zinc-800"
+          className="inline-flex items-center gap-2 rounded-full bg-[#16161A] px-5 py-2.5 font-sans text-[13px] font-medium text-[#EFECE6] transition-colors hover:bg-[#9B1C31]"
         >
           <Instagram className="h-4 w-4" />
           <span>@fraansea</span>

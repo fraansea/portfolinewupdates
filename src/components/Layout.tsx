@@ -1,17 +1,31 @@
-import { Outlet } from "react-router-dom";
+import { Outlet, useLocation } from "react-router-dom";
 import { Header } from "./Header";
-import { ContactForm } from "./ContactForm";
 import { Footer } from "./Footer";
 
 const Layout = () => {
+  const { pathname } = useLocation();
+  const isHome = pathname === "/";
+  const isCustomCaseStudy =
+    pathname === "/projects/function-world" ||
+    pathname === "/projects/project_1771084172113_obj8ikw" ||
+    pathname === "/projects/studioaoi";
+
   return (
-    <div className="mx-auto min-h-screen max-w-4xl border-l border-r border-gray-200 bg-white">
+    <div className="min-h-screen w-full overflow-x-clip bg-[#EFECE6] font-sans text-[#16161A]">
+      {/* Subtle crimson route transition bar */}
+      <div
+        key={`bar-${pathname}`}
+        aria-hidden="true"
+        className="folia-route-bar pointer-events-none fixed left-0 right-0 top-0 z-50 h-[2px] bg-[#9B1C31]"
+      />
       <Header />
-      <main className="flex w-full flex-col items-center overflow-hidden bg-white max-md:max-w-full">
+      <main
+        key={pathname}
+        className={`folia-page-enter w-full ${isHome ? "" : "pt-[72px]"}`}
+      >
         <Outlet />
-        <ContactForm />
-        <Footer />
       </main>
+      {!isCustomCaseStudy && <Footer />}
     </div>
   );
 };

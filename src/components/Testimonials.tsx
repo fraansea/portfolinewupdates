@@ -1,101 +1,92 @@
-import React from "react";
-import { TestimonialCard } from "./TestimonialCard";
-import { Carousel, CarouselContent, CarouselItem } from "./ui/carousel";
-import AutoScroll from "embla-carousel-auto-scroll";
+import React, { useState } from "react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { Reveal } from "./Reveal";
+
+const HIGHLIGHTS = [
+  {
+    quote:
+      "Most interfaces are designed to be noticed once. The ones that last feel effortless on the second look.",
+    author: "Design Philosophy",
+    detail: "Francis Gigi — Product & Brand Designer",
+  },
+  {
+    quote:
+      "Certified in user research, wireframing, prototyping, and accessibility-first interface design.",
+    author: "Google UX Design",
+    detail: "Professional Certificate — Coursera",
+  },
+  {
+    quote:
+      "Trained in structured design thinking, UI systems, and cross-functional developer handoff.",
+    author: "IBM UI/UX Designer",
+    detail: "Professional Certificate — Coursera",
+  },
+  {
+    quote:
+      "Combining product design with HTML, CSS, and React lets prototypes move straight to production without losing intent.",
+    author: "Design → Code",
+    detail: "B.Tech Computer Science — Christ College of Engineering",
+  },
+];
 
 export const Testimonials: React.FC = () => {
-  const testimonials = [
-    {
-      content:
-        "Working with Francis was an absolute pleasure! His keen eye for detail and deep understanding of user experience transformed our project from concept to reality. He delivered a design that was not only visually stunning but also highly intuitive for users. Francis's responsiveness to feedback and ability to iterate quickly made him an invaluable member of our team.",
-      name: "Sarah",
-      role: "Head of Design",
-      avatarUrl:
-        "https://cdn.builder.io/api/v1/image/assets/75b8460b6ce84d6296a26b9d9db8bac5/ed08e1e808e9128aaa85fa246d64e1509196cdc9?placeholderIfAbsent=true",
-    },
-    {
-      content:
-        "Francis is a product designer who truly elevates the design process. His innovative approach and creative solutions helped us rethink the entire user journey. His work doesn't just look great—it solves real problems, making it easy for users to engage with our product. I highly recommend Francis for any design challenges",
-      name: "Tom",
-      role: "Product Manager",
-      avatarUrl:
-        "https://cdn.builder.io/api/v1/image/assets/75b8460b6ce84d6296a26b9d9db8bac5/8495a89e1c85dee18a8050610a4084ba5f558d4f?placeholderIfAbsent=true",
-    },
-    {
-      content:
-        "I've had the pleasure of collaborating with Francis on several projects, and he never fails to impress. His design aesthetic is both modern and functional, and his communication skills make working with him seamless. Francis combines creativity with practicality, ensuring that every design choice serves both the brand and the user's needs",
-      name: "Jessica",
-      role: "Marketing Director",
-      avatarUrl:
-        "https://cdn.builder.io/api/v1/image/assets/75b8460b6ce84d6296a26b9d9db8bac5/8730485ca0633ec6934dcc2d45f4dbccc17586c3?placeholderIfAbsent=true",
-    },
-    {
-      content:
-        "Francis has an exceptional ability to transform complex problems into elegant design solutions. He was integral in redesigning our app, improving both its functionality and visual appeal. Francis's dedication to understanding the user's needs, combined with his technical expertise, makes him an outstanding designer to work with",
-      name: "David",
-      role: "CEO",
-      avatarUrl:
-        "https://cdn.builder.io/api/v1/image/assets/75b8460b6ce84d6296a26b9d9db8bac5/2452c35bee6f362e08713b535a1612a9de9af6e2?placeholderIfAbsent=true",
-    },
-    {
-      content:
-        "Francis is a product designer who truly elevates the design process. His innovative approach and creative solutions helped us rethink the entire user journey. His work doesn't just look great—it solves real problems, making it easy for users to engage with our product. I highly recommend Francis for any design challenges",
-      name: "Tom",
-      role: "Product Manager",
-      avatarUrl:
-        "https://cdn.builder.io/api/v1/image/assets/75b8460b6ce84d6296a26b9d9db8bac5/8495a89e1c85dee18a8050610a4084ba5f558d4f?placeholderIfAbsent=true",
-    },
-    {
-      content:
-        "Working with Francis was an absolute pleasure! His keen eye for detail and deep understanding of user experience transformed our project from concept to reality. He delivered a design that was not only visually stunning but also highly intuitive for users. Francis's responsiveness to feedback and ability to iterate quickly made him an invaluable member of our team.",
-      name: "Sarah",
-      role: "Head of Design",
-      avatarUrl:
-        "https://cdn.builder.io/api/v1/image/assets/75b8460b6ce84d6296a26b9d9db8bac5/ed08e1e808e9128aaa85fa246d64e1509196cdc9?placeholderIfAbsent=true",
-    },
-  ];
+  const [index, setIndex] = useState(0);
+  const current = HIGHLIGHTS[index];
 
-  // Embla carousel options for infinite loop
-  const carouselOptions = { loop: true };
-  const autoScrollPlugin = React.useRef(
-    AutoScroll({
-      speed: 2, // Adjust for desired smoothness
-      stopOnInteraction: false,
-      stopOnMouseEnter: false,
-    }),
-  ).current;
+  const prev = () =>
+    setIndex((i) => (i - 1 + HIGHLIGHTS.length) % HIGHLIGHTS.length);
+  const next = () => setIndex((i) => (i + 1) % HIGHLIGHTS.length);
 
   return (
-    <section
-      className="mt-16 flex w-full flex-col items-center px-4 py-24 max-md:items-center max-md:text-center sm:px-8 md:px-12"
-      data-aos="fade-up"
-    >
-      <h2 className="mb-12 text-center font-manrope text-2xl font-bold text-black">
-        Testimonials
-      </h2>
-      <div className="w-full max-w-[1440px]">
-        <Carousel
-          opts={carouselOptions}
-          plugins={[autoScrollPlugin]}
-          className="mx-auto"
+    <section className="w-full border-t border-[rgba(22,22,26,0.1)] bg-[#EFECE6] px-5 py-24 sm:px-8 lg:py-32">
+      <Reveal className="mx-auto flex max-w-[1100px] flex-col items-center text-center">
+        <p className="folia-eyebrow">Chapter 04 — Notes &amp; credentials</p>
+
+        <blockquote
+          key={index}
+          className="folia-quote-in mt-10 font-serif text-[clamp(28px,4.4vw,56px)] font-light leading-[1.14] tracking-[-0.025em] text-[#16161A]"
         >
-          <CarouselContent>
-            {testimonials.map((testimonial, index) => (
-              <CarouselItem
-                key={index}
-                className="flex min-w-[350px] max-w-[420px] justify-center px-2"
-              >
-                <TestimonialCard
-                  content={testimonial.content}
-                  name={testimonial.name}
-                  role={testimonial.role}
-                  avatarUrl={testimonial.avatarUrl}
-                />
-              </CarouselItem>
-            ))}
-          </CarouselContent>
-        </Carousel>
-      </div>
+          <span className="text-[#9B1C31]">“</span>
+          {current.quote}
+          <span className="text-[#9B1C31]">”</span>
+        </blockquote>
+
+        <cite
+          key={`cite-${index}`}
+          className="folia-quote-in mt-9 font-sans text-[13.5px] not-italic text-[#5C5B63]"
+        >
+          <strong className="font-semibold text-[#16161A]">
+            {current.author}
+          </strong>
+          , {current.detail}
+        </cite>
+
+        {/* Circular hairline pager */}
+        <div className="mt-10 flex items-center justify-center gap-4">
+          <button
+            type="button"
+            onClick={prev}
+            aria-label="Previous note"
+            className="grid h-[38px] w-[38px] place-items-center rounded-full border border-[rgba(22,22,26,0.18)] text-[#16161A] transition-colors hover:border-[#9B1C31] hover:text-[#9B1C31]"
+          >
+            <ArrowLeft className="h-4 w-4" />
+          </button>
+
+          <span className="min-w-[56px] font-serif text-[15px] italic tabular-nums text-[#9A99A0]">
+            {String(index + 1).padStart(2, "0")} /{" "}
+            {String(HIGHLIGHTS.length).padStart(2, "0")}
+          </span>
+
+          <button
+            type="button"
+            onClick={next}
+            aria-label="Next note"
+            className="grid h-[38px] w-[38px] place-items-center rounded-full border border-[rgba(22,22,26,0.18)] text-[#16161A] transition-colors hover:border-[#9B1C31] hover:text-[#9B1C31]"
+          >
+            <ArrowRight className="h-4 w-4" />
+          </button>
+        </div>
+      </Reveal>
     </section>
   );
 };

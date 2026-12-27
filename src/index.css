@@ -6,8 +6,29 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    --v-bg: #efece6;
+    --v-paper: #fbfaf7;
+    --v-paper-alt: #f6f4ef;
+    --v-primary: #16161a;
+    --v-secondary: #5c5b63;
+    --v-muted: #9a99a0;
+    --v-hairline: rgba(22, 22, 26, 0.1);
+    --v-strong: rgba(22, 22, 26, 0.18);
+    --v-accent: #9b1c31;
+    --v-accent-hover: #8e1a2e;
+    --v-accent-text: #9b1c31;
+    --v-on-accent: #fbfaf7;
+    --v-cloth-light: #a8213a;
+    --v-cloth: #9b1c31;
+    --v-cloth-deep: #6c1222;
+    --v-foil: #c29a6b;
+    --v-foil-light: #f0d3a6;
+    --v-foil-hi: #fff2d9;
+    --v-serif: "Newsreader", Georgia, serif;
+    --v-sans: "Inter Tight", system-ui, sans-serif;
+
+    --background: 40 20% 92%;
+    --foreground: 240 8% 9%;
 
     --card: 0 0% 100%;
     --card-foreground: 222.2 84% 4.9%;
@@ -92,7 +113,11 @@
   }
 
   body {
-    font-family: "Manrope", sans-serif;
+    font-family: "Inter Tight", system-ui, sans-serif;
+    background-color: var(--v-bg);
+    color: var(--v-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 }
 
@@ -103,5 +128,239 @@
 
   body {
     @apply text-foreground;
+  }
+}
+
+/* Folia Editorial helpers */
+.folia-eyebrow {
+  font-family: var(--v-sans);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--v-muted);
+}
+
+.folia-foil {
+  background: linear-gradient(
+    135deg,
+    var(--v-foil) 0%,
+    var(--v-foil-light) 38%,
+    var(--v-foil-hi) 52%,
+    var(--v-foil-light) 68%,
+    var(--v-foil) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.folia-cloth {
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.04) 0px,
+      rgba(0, 0, 0, 0.04) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(
+      145deg,
+      var(--v-cloth-light) 0%,
+      var(--v-cloth) 45%,
+      var(--v-cloth-deep) 100%
+    );
+}
+
+.folia-nav-link {
+  position: relative;
+  padding: 6px 0;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--v-muted);
+  transition: color 0.25s ease;
+}
+
+.folia-nav-link:hover,
+.folia-nav-link[data-active="true"] {
+  color: var(--v-primary);
+}
+
+.folia-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 1px;
+  background: var(--v-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.folia-nav-link:hover::after,
+.folia-nav-link[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+@keyframes folia-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes folia-page-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.992);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes folia-route-bar {
+  0% {
+    transform: scaleX(0);
+    opacity: 1;
+    transform-origin: left;
+  }
+  65% {
+    transform: scaleX(1);
+    opacity: 1;
+    transform-origin: left;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+    transform-origin: right;
+  }
+}
+
+@keyframes folia-cover-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes folia-quote-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.folia-page-enter {
+  animation: folia-page-enter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.folia-route-bar {
+  animation: folia-route-bar 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.folia-cover-in {
+  animation: folia-cover-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.folia-quote-in {
+  animation: folia-quote-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .folia-page-enter,
+  .folia-route-bar,
+  .folia-cover-in,
+  .folia-quote-in,
+  .animate-folia-marquee {
+    animation: none !important;
+  }
+}
+
+.animate-folia-marquee {
+  animation: folia-marquee 26s linear infinite;
+  will-change: transform;
+}
+
+.folia-marquee-mask {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 12%,
+    black 88%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 12%,
+    black 88%,
+    transparent
+  );
+}
+
+@keyframes shape-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-shape-marquee {
+  animation: shape-marquee 18s linear infinite;
+  will-change: transform;
+}
+
+.shape-marquee-mask {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 18%,
+    black 82%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 18%,
+    black 82%,
+    transparent
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-shape-marquee {
+    animation: none;
   }
 }
