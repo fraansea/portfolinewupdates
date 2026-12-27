@@ -59,23 +59,31 @@ export const WorkExperience: React.FC = () => {
 
   useEffect(() => {
     let rafId = 0;
+    let lastTime = performance.now();
+    const FRAME_INTERVAL = 1000 / 25; // 25 fps
 
-    const tick = () => {
+    const tick = (now: number) => {
+      const elapsed = now - lastTime;
+      if (elapsed < FRAME_INTERVAL) {
+        rafId = window.requestAnimationFrame(tick);
+        return;
+      }
+      lastTime = now - (elapsed % FRAME_INTERVAL);
       const m = motionRef.current;
 
-      // Smooth damped lerp for floating card
-      m.cardX += (m.targetX - m.cardX) * 0.1;
-      m.cardY += (m.targetY - m.cardY) * 0.1;
+      // Smooth damped lerp tuned for 25 fps
+      m.cardX += (m.targetX - m.cardX) * 0.22;
+      m.cardY += (m.targetY - m.cardY) * 0.22;
 
       // Velocity-based rotational tilt (-8deg .. +8deg)
       const vx = m.cardX - m.prevCardX;
       m.prevCardX = m.cardX;
-      const targetTilt = Math.max(-8, Math.min(8, vx * 0.42 - 2));
-      m.tilt += (targetTilt - m.tilt) * 0.14;
+      const targetTilt = Math.max(-8, Math.min(8, vx * 0.18 - 2));
+      m.tilt += (targetTilt - m.tilt) * 0.3;
 
       // Tighter lerp for crimson circular "View" cursor
-      m.cursorX += (m.targetX - m.cursorX) * 0.24;
-      m.cursorY += (m.targetY - m.cursorY) * 0.24;
+      m.cursorX += (m.targetX - m.cursorX) * 0.48;
+      m.cursorY += (m.targetY - m.cursorY) * 0.48;
 
       if (previewRef.current) {
         const scale = m.active ? 1 : 0.86;

@@ -168,6 +168,7 @@ export const ScrollBook: React.FC = () => {
   useEffect(() => {
     let rafId = 0;
     let lastTime = performance.now();
+    const FRAME_INTERVAL = 1000 / 25; // 25 fps
 
     const readScroll = () => {
       const el = containerRef.current;
@@ -178,9 +179,15 @@ export const ScrollBook: React.FC = () => {
     };
 
     const tick = (now: number) => {
-      // Frame-rate independent damping so 60Hz and 120Hz displays feel equally silky
-      const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
-      lastTime = now;
+      const elapsed = now - lastTime;
+      if (elapsed < FRAME_INTERVAL) {
+        rafId = window.requestAnimationFrame(tick);
+        return;
+      }
+
+      // Lock animation updates to 25 fps while keeping motion speed consistent
+      const dt = Math.min(0.1, Math.max(0.001, elapsed / 1000));
+      lastTime = now - (elapsed % FRAME_INTERVAL);
 
       smoothProgressRef.current = damp(
         smoothProgressRef.current,
