@@ -1,5 +1,6 @@
 import React from "react";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { StoredImage } from "@/components/StoredImage";
 
 interface ProjectHeroProps {
@@ -7,6 +8,7 @@ interface ProjectHeroProps {
   live_link: string;
   main_img: string;
   type: string;
+  description?: string;
 }
 
 export const ProjectHero: React.FC<ProjectHeroProps> = ({
@@ -14,55 +16,66 @@ export const ProjectHero: React.FC<ProjectHeroProps> = ({
   live_link,
   main_img,
   type,
+  description,
 }) => {
-  const navigate = useNavigate();
+  const isFigma = Boolean(live_link?.toLowerCase().includes("figma.com"));
+  const categoryLabel =
+    type?.toLowerCase() === "app" ? "Mobile App" : "Website";
+
   return (
-    <div className="flex w-[510px] max-w-full flex-col items-stretch">
-      <div className="mt-[52px] flex items-stretch gap-2 text-sm font-normal leading-[1.3] tracking-[-0.42px] text-black max-md:mt-10">
-        <img
-          src="https://cdn.builder.io/api/v1/image/assets/75b8460b6ce84d6296a26b9d9db8bac5/b484cd1d1caed28b883458cac38b8ef97de00e60?placeholderIfAbsent=true"
-          alt="Back arrow"
-          className="aspect-[1] w-4 shrink-0 object-contain"
-        />
-        <button
-          onClick={() => navigate("/")}
-          className="my-auto transition-all hover:underline"
+    <header className="w-full">
+      {/* Top breadcrumb row */}
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[rgba(22,22,26,0.1)] pb-6">
+        <Link
+          to="/projects"
+          className="inline-flex items-center gap-2 font-sans text-[13px] font-medium text-[#5C5B63] no-underline transition-colors hover:text-[#9B1C31]"
         >
-          Go back
-        </button>
+          <ArrowLeft className="h-4 w-4" />
+          <span>All Projects</span>
+        </Link>
+
+        <span className="inline-flex h-[24px] items-center rounded-full bg-[#9B1C31] px-3 font-sans text-[11px] font-medium text-[#FBFAF7]">
+          {categoryLabel}
+        </span>
       </div>
 
-      <div className="mt-[31px] flex w-full flex-wrap items-stretch justify-between gap-5 text-black max-md:max-w-full">
-        <h1 className="flex items-stretch gap-2 whitespace-nowrap text-[32px] font-semibold leading-[1.1] tracking-[-0.96px]">
-          <div className="flex flex-col items-stretch">
-            <span>{title}</span>
-            <span className="mt-[13px]">Concept</span>
-          </div>
-          <span>{type}</span>
-        </h1>
+      {/* Title + overview + CTA */}
+      <div className="mt-10 grid grid-cols-1 items-end gap-8 lg:grid-cols-[1fr_auto] lg:mt-14">
+        <div className="min-w-0">
+          <p className="folia-eyebrow">Case Study</p>
+          <h1 className="mt-4 break-words font-serif text-[clamp(36px,5.4vw,68px)] font-light leading-[1.04] tracking-[-0.03em] text-[#16161A]">
+            {title}
+          </h1>
+          {description && (
+            <p className="mt-5 max-w-[60ch] font-sans text-[15.5px] leading-[1.65] text-[#5C5B63] sm:text-[17px]">
+              {description}
+            </p>
+          )}
+        </div>
 
-        <a
-          href={live_link}
-          target="blank"
-          className="mt-[17px] rounded-[100px] bg-white text-base font-medium leading-[1.2] tracking-[-0.32px] transition-shadow hover:shadow-md"
-          aria-label="Visit live website"
-        >
-          <div className="flex items-stretch gap-[15px] rounded-[100px] border border-solid border-[rgba(0,0,0,0.1)] px-6 py-[17px] max-md:px-5">
-            <span>Live Website</span>
-            <img
-              src="https://cdn.builder.io/api/v1/image/assets/75b8460b6ce84d6296a26b9d9db8bac5/f5570f2deb6e42f6364103df1b0cd6a6183847b0?placeholderIfAbsent=true"
-              alt="External link"
-              className="aspect-[1] w-3.5 shrink-0 object-contain"
-            />
-          </div>
-        </a>
+        {live_link && (
+          <a
+            href={live_link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-11 w-fit shrink-0 items-center gap-2 rounded-full bg-[#16161A] px-6 font-sans text-[13.5px] font-medium text-[#EFECE6] no-underline transition-colors hover:bg-[#9B1C31]"
+          >
+            <span>{isFigma ? "Open Figma" : "Live Website"}</span>
+            <ArrowUpRight className="h-4 w-4" />
+          </a>
+        )}
       </div>
 
-      <StoredImage
-        src={main_img}
-        alt="Dreamland Concept App preview"
-        className="mt-[70px] aspect-[1.34] w-full rounded-[20px] object-contain max-md:mt-6 max-md:max-h-[240px] max-md:object-contain"
-      />
-    </div>
+      {/* Responsive showcase cover */}
+      {main_img && (
+        <div className="mt-10 overflow-hidden rounded-[12px] border border-[rgba(22,22,26,0.1)] bg-[#FBFAF7] p-2.5 shadow-[0_24px_60px_-24px_rgba(22,20,16,0.18)] sm:mt-14 sm:rounded-[18px] sm:p-4">
+          <StoredImage
+            src={main_img}
+            alt={title}
+            className="block max-h-[680px] w-full rounded-[8px] object-contain sm:rounded-[12px]"
+          />
+        </div>
+      )}
+    </header>
   );
 };

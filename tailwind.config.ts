@@ -62,6 +62,17 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
+        zine: {
+          bg: "#F5F5F5",
+          coral: "#FF7E4D",
+          yellow: "#FFF5B5",
+          blue: "#CAE5F0",
+          pink: "#FFD6EC",
+          lavender: "#AFAEEF",
+          lime: "#C4FF72",
+          cream: "#FFFEFA",
+          ink: "#000000",
+        },
         folia: {
           bg: "#EFECE6",
           paper: "#FBFAF7",
@@ -106,6 +117,8 @@ export default {
         "accordion-up": "accordion-up 0.2s ease-out",
       },
       fontFamily: {
+        mono: ['"Martian Mono"', "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
+        hand: ['"Caveat"', "cursive"],
         manrope: ["Manrope", "sans-serif"],
         serif: ['"Newsreader"', "Georgia", "serif"],
         sans: ['"Inter Tight"', "system-ui", "sans-serif"],

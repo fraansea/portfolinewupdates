@@ -23,7 +23,8 @@ export const ServEaseCaseStudy: React.FC = () => {
       style={{ fontFamily: "'Figtree', 'Manrope', sans-serif" }}
     >
       {/* Back utility row */}
-      <div className="flex items-center justify-between border-b border-zinc-100 px-5 py-3.5 sm:px-8">
+      <div className="border-b border-zinc-100 px-5 py-3.5 sm:px-8">
+        <div className="mx-auto flex max-w-[1100px] items-center justify-between gap-3">
         <button
           type="button"
           onClick={() => navigate("/projects")}
@@ -41,10 +42,12 @@ export const ServEaseCaseStudy: React.FC = () => {
           <span>Open Figma</span>
           <ArrowUpRight className="h-3.5 w-3.5" />
         </a>
+        </div>
       </div>
 
       {/* SECTION 1 — TOP SIGNATURE BAR + GIANT "ServEase" + HAND HOLDING PHONE */}
       <section className="relative overflow-hidden bg-white px-4 pt-6 sm:px-8 sm:pt-8">
+        <div className="mx-auto max-w-[1100px]">
         {/* Fraansea.design · 2026 */}
         <div className="flex items-center justify-between text-xs font-medium text-zinc-800 sm:text-sm">
           <span>Fraansea.design</span>
@@ -55,13 +58,13 @@ export const ServEaseCaseStudy: React.FC = () => {
         <div className="relative mt-2 flex flex-col items-center">
           <h1
             className="w-full select-none text-center font-normal leading-[0.92] tracking-[-0.045em] text-black"
-            style={{ fontSize: "clamp(4.4rem, 17vw, 10.6rem)" }}
+            style={{ fontSize: "clamp(3.2rem, 15vw, 10.6rem)" }}
           >
             ServEase
           </h1>
 
           {/* Hand holding ServEase splash phone */}
-          <div className="relative z-10 -mt-[14vw] w-[82%] max-w-[500px] sm:-mt-[126px]">
+          <div className="relative z-10 -mt-[11vw] w-[82%] max-w-[480px] lg:-mt-[110px]">
             <img
               src="/projects/servease/hero-hand.png"
               alt="Hand holding ServEase app"
@@ -72,6 +75,7 @@ export const ServEaseCaseStudy: React.FC = () => {
           <p className="mt-4 text-center text-[11px] font-medium tracking-[0.04em] text-zinc-500 sm:text-xs">
             UI/UX Design : Graphic Design : Mobile App
           </p>
+        </div>
         </div>
       </section>
 
@@ -112,7 +116,7 @@ export const ServEaseCaseStudy: React.FC = () => {
 
       {/* SECTION 3 — METADATA BAR (Location · Industry · Services) */}
       <section className="px-5 sm:px-10">
-        <div className="grid grid-cols-1 gap-6 rounded-[24px] bg-[#F5F5F5] px-6 py-7 sm:grid-cols-3 sm:px-9 sm:py-8">
+        <div className="mx-auto grid max-w-[1100px] grid-cols-1 gap-6 rounded-[24px] bg-[#F5F5F5] px-6 py-7 sm:grid-cols-3 sm:px-9 sm:py-8">
           <div className="flex items-start gap-3">
             <Globe className="mt-0.5 h-4 w-4 shrink-0 text-zinc-500" />
             <div>
@@ -142,7 +146,7 @@ export const ServEaseCaseStudy: React.FC = () => {
       </section>
 
       {/* SECTION 4 — PROJECT NAME / ABOUT */}
-      <section className="grid grid-cols-1 gap-6 px-6 pb-10 pt-16 sm:grid-cols-12 sm:px-10 sm:pt-20">
+      <section className="mx-auto grid max-w-[1100px] grid-cols-1 gap-6 px-6 pb-10 pt-16 sm:grid-cols-12 sm:px-10 sm:pt-20">
         <div className="sm:col-span-4">
           <p className="text-[11px] font-medium text-zinc-400">Project Name</p>
           <h2 className="mt-2 text-2xl font-medium tracking-[-0.02em] text-[#131313] sm:text-3xl">
@@ -167,7 +171,7 @@ export const ServEaseCaseStudy: React.FC = () => {
 
       {/* SECTION 5 — EXACT 3-PHONE SHOWCASE (Scene 7 from Figma) */}
       <section className="px-5 sm:px-10">
-        <div className="overflow-hidden rounded-[26px] bg-[#FAFAFA]">
+        <div className="mx-auto max-w-[1100px] overflow-hidden rounded-[26px] bg-[#FAFAFA]">
           <img
             src="/projects/servease/scene-phones.png"
             alt="ServEase Report, Select Area, and Order Details screens"
@@ -181,12 +185,12 @@ export const ServEaseCaseStudy: React.FC = () => {
         <img
           src="/projects/servease/design-process.png"
           alt="ServEase Design process: Discovery, UX Stage, UI Design, Development"
-          className="mx-auto block w-full object-contain"
+          className="mx-auto block w-full max-w-[1100px] object-contain"
         />
       </section>
 
       {/* SECTION 7 — STAGE: USER FLOW / ABOUT */}
-      <section className="grid grid-cols-1 gap-6 px-6 pb-8 pt-6 sm:grid-cols-12 sm:px-10">
+      <section className="mx-auto grid max-w-[1100px] grid-cols-1 gap-6 px-6 pb-8 pt-6 sm:grid-cols-12 sm:px-10">
         <div className="sm:col-span-4">
           <p className="text-[11px] font-medium text-zinc-400">stage</p>
           <h2 className="mt-2 text-2xl font-medium tracking-[-0.02em] text-[#131313] sm:text-3xl">
@@ -210,7 +214,7 @@ export const ServEaseCaseStudy: React.FC = () => {
 
       {/* SECTION 8 — EXACT USER FLOW DIAGRAM */}
       <section className="px-5 pb-16 sm:px-10 sm:pb-20">
-        <div className="overflow-hidden rounded-[22px] bg-[#FCFCFC]">
+        <div className="mx-auto max-w-[1100px] overflow-hidden rounded-[22px] bg-[#FCFCFC]">
           <img
             src="/projects/servease/user-flow.png"
             alt="ServEase User Flow diagram"
@@ -220,7 +224,7 @@ export const ServEaseCaseStudy: React.FC = () => {
       </section>
 
       {/* SECTION 9 — STAGE: TYPOGRAPHY & COLORS / ABOUT */}
-      <section className="grid grid-cols-1 gap-6 px-6 pb-10 sm:grid-cols-12 sm:px-10">
+      <section className="mx-auto grid max-w-[1100px] grid-cols-1 gap-6 px-6 pb-10 sm:grid-cols-12 sm:px-10">
         <div className="sm:col-span-4">
           <p className="text-[11px] font-medium text-zinc-400">stage</p>
           <h2 className="mt-2 text-2xl font-medium leading-[1.15] tracking-[-0.02em] text-[#131313] sm:text-3xl">
@@ -244,8 +248,8 @@ export const ServEaseCaseStudy: React.FC = () => {
       </section>
 
       {/* SECTION 10 — TYPOGRAPHY & COLOR PALETTE CARDS (Matching Figma 2:3744–2:3764) */}
-      <section className="px-5 pb-20 sm:px-10">
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <section className="px-5 pb-16 sm:px-10 sm:pb-20">
+        <div className="mx-auto grid max-w-[1100px] grid-cols-1 gap-4 sm:grid-cols-2">
           {/* Left card: Typography Figtree + Giant soft Aa */}
           <div className="relative flex min-h-[420px] flex-col justify-between overflow-hidden rounded-[22px] bg-[#F7F7F7] p-7 sm:min-h-[480px] sm:p-9">
             <div className="relative z-10 flex items-start justify-between gap-4">
@@ -303,6 +307,36 @@ export const ServEaseCaseStudy: React.FC = () => {
                 </div>
               ))}
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Closing navigation bar */}
+      <section className="border-t border-zinc-200/80 bg-[#FAFAFA] px-5 py-14 text-center sm:px-10">
+        <div className="mx-auto max-w-xl">
+          <h2 className="text-2xl font-bold tracking-[-0.02em] text-[#131313] sm:text-3xl">
+            Thanks for viewing ServEase
+          </h2>
+          <p className="mt-2 text-sm text-zinc-600">
+            Designed by Francis Gigi · Complete hospitality workflow &amp; UI system crafted in Figma.
+          </p>
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+            <a
+              href={FIGMA_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-[#131313] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#F28C63]"
+            >
+              <span>Explore Figma File</span>
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
+            <button
+              type="button"
+              onClick={() => navigate("/projects")}
+              className="inline-flex items-center gap-2 rounded-full border border-zinc-300 bg-white px-6 py-3 text-sm font-medium text-[#131313] transition-colors hover:border-black"
+            >
+              <span>Back to All Projects</span>
+            </button>
           </div>
         </div>
       </section>

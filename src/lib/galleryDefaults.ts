@@ -2,6 +2,7 @@ import type { GalleryImageItem } from "./adminStorage";
 import { getProjects } from "./projectData";
 
 const PORTFOLIO_PHOTO_COUNT = 96;
+const EXCLUDED_PHOTO_INDICES = new Set([16, 92]); // Duplicates of work-01.jpg and /pic2.png
 
 export function getDefaultGalleryImages(): GalleryImageItem[] {
   const projects = getProjects();
@@ -35,6 +36,7 @@ export function getDefaultGalleryImages(): GalleryImageItem[] {
   }
 
   for (let i = 1; i <= PORTFOLIO_PHOTO_COUNT; i++) {
+    if (EXCLUDED_PHOTO_INDICES.has(i)) continue;
     const num = String(i).padStart(2, "0");
     items.push({
       id: `photo-work-${num}`,

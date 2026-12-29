@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { Reveal } from "./Reveal";
 import { SplitHeading } from "./SplitHeading";
 
-const EMAIL = "francisgigi19@gmail.com";
+const EMAIL = "francis19gigi21@gmail.com";
 const WHATSAPP_URL = "https://wa.me/+919495703736";
 const LINKEDIN_URL =
   "https://www.linkedin.com/in/francis-gigi-kuyilanparambil-39942a27b/";

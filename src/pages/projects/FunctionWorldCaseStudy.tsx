@@ -85,7 +85,8 @@ export const FunctionWorldCaseStudy: React.FC = () => {
   return (
     <div className="w-full bg-white font-manrope text-black">
       {/* Top sticky utility bar inside column */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-200/80 px-5 py-4 sm:px-8">
+      <div className="border-b border-zinc-200/80 px-5 py-4 sm:px-8">
+        <div className="mx-auto flex max-w-[1160px] flex-wrap items-center justify-between gap-3">
         <button
           type="button"
           onClick={() => navigate("/projects")}
@@ -107,6 +108,7 @@ export const FunctionWorldCaseStudy: React.FC = () => {
             <span>Open Figma</span>
             <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
+        </div>
         </div>
       </div>
 
@@ -151,7 +153,7 @@ export const FunctionWorldCaseStudy: React.FC = () => {
       <section className="relative overflow-hidden bg-[#070706] px-5 py-16 text-white sm:px-10 sm:py-20">
         <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#C9B059]/20 blur-3xl" />
 
-        <div className="relative z-10 grid grid-cols-1 items-center gap-10 md:grid-cols-12">
+        <div className="relative z-10 mx-auto grid max-w-[1160px] grid-cols-1 items-center gap-10 md:grid-cols-12">
           <div className="md:col-span-7">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#FFCB74]">
               01 · Project Overview
@@ -203,6 +205,7 @@ export const FunctionWorldCaseStudy: React.FC = () => {
 
       {/* BAND 03 — PROJECT TIMELINE / PROCESS GANTT (Crisp White, Zevoa Band 3) */}
       <section className="border-b border-zinc-100 bg-white px-5 py-16 sm:px-10 sm:py-20">
+        <div className="mx-auto max-w-[1160px]">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#9e7e1d]">
@@ -218,7 +221,26 @@ export const FunctionWorldCaseStudy: React.FC = () => {
           </div>
         </div>
 
-        <div className="mt-10 rounded-3xl border border-zinc-200 bg-[#faf9f6] p-5 sm:p-7">
+        {/* Mobile stacked timeline */}
+        <div className="mt-8 space-y-3 sm:hidden">
+          {TIMELINE_PHASES.map((phase, idx) => (
+            <div
+              key={phase.label}
+              className={`flex items-center justify-between gap-3 rounded-2xl border px-4 py-3.5 shadow-sm ${phase.color}`}
+            >
+              <div>
+                <div className="text-sm font-bold">{phase.label}</div>
+                <div className="text-xs opacity-80">{phase.sub}</div>
+              </div>
+              <span className="shrink-0 text-[11px] font-semibold uppercase opacity-75">
+                Wk {idx + 1}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        {/* Desktop Gantt timeline */}
+        <div className="mt-10 hidden rounded-3xl border border-zinc-200 bg-[#faf9f6] p-5 sm:block sm:p-7">
           <div className="mb-4 grid grid-cols-5 text-[11px] font-semibold uppercase tracking-[0.12em] text-zinc-400">
             <span>Week 1</span>
             <span>Week 2</span>
@@ -236,7 +258,7 @@ export const FunctionWorldCaseStudy: React.FC = () => {
                   <span className="truncate text-xs font-bold sm:text-sm">
                     {phase.label}
                   </span>
-                  <span className="hidden truncate text-[11px] opacity-80 sm:inline">
+                  <span className="hidden truncate text-[11px] opacity-80 md:inline">
                     {phase.sub}
                   </span>
                 </div>
@@ -244,10 +266,12 @@ export const FunctionWorldCaseStudy: React.FC = () => {
             ))}
           </div>
         </div>
+        </div>
       </section>
 
       {/* BAND 04 — APP HIGHLIGHTS & DUAL PHONE (Crisp White, Zevoa Band 4) */}
       <section className="bg-white px-5 py-16 sm:px-10 sm:py-20">
+        <div className="mx-auto max-w-[1160px]">
         <div className="mx-auto max-w-xl text-center">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[#C9B059]/40 bg-[#0b0a08] shadow-md">
             <img
@@ -316,6 +340,7 @@ export const FunctionWorldCaseStudy: React.FC = () => {
             />
           </div>
         </div>
+        </div>
       </section>
 
       {/* BAND 05 — TILTED HERO SPOTLIGHT (Warm Soft Neutral, Zevoa Band 5) */}
@@ -336,7 +361,8 @@ export const FunctionWorldCaseStudy: React.FC = () => {
       <section className="relative overflow-hidden bg-[#070706] px-5 py-16 text-white sm:px-10 sm:py-20">
         <div className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#C9B059]/15 blur-3xl" />
 
-        <div className="relative z-10 text-center">
+        <div className="relative z-10 mx-auto max-w-[1160px]">
+        <div className="text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#FFCB74]">
             03 · Understanding the Gap
           </p>
@@ -379,10 +405,12 @@ export const FunctionWorldCaseStudy: React.FC = () => {
             </ul>
           </div>
         </div>
+        </div>
       </section>
 
       {/* BAND 07 — USER PERSONA (Crisp White Editorial, Zevoa Band 7) */}
       <section className="border-b border-zinc-100 bg-white px-5 py-16 sm:px-10 sm:py-20">
+        <div className="mx-auto max-w-[1160px]">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#9e7e1d]">
           04 · User Persona
         </p>
@@ -441,10 +469,12 @@ export const FunctionWorldCaseStudy: React.FC = () => {
             </div>
           </div>
         </div>
+        </div>
       </section>
 
       {/* BAND 08 — INFORMATION ARCHITECTURE HUB (Crisp White, Zevoa Band 8) */}
       <section className="bg-white px-5 py-16 sm:px-10 sm:py-20">
+        <div className="mx-auto max-w-[1160px]">
         <div className="text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#9e7e1d]">
             05 · Information Architecture
@@ -488,13 +518,14 @@ export const FunctionWorldCaseStudy: React.FC = () => {
             })}
           </div>
         </div>
+        </div>
       </section>
 
       {/* BAND 09 — BRAND IDENTITY, COLORS & TYPOGRAPHY (Obsidian Dark, Zevoa Band 9) */}
       <section className="relative overflow-hidden bg-[#070706] px-5 py-16 text-white sm:px-10 sm:py-20">
         <div className="pointer-events-none absolute left-1/2 top-24 h-80 w-80 -translate-x-1/2 rounded-full bg-[#C9B059]/20 blur-3xl" />
 
-        <div className="relative z-10">
+        <div className="relative z-10 mx-auto max-w-[1160px]">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#FFCB74]">
             06 · Brand &amp; Design System
           </p>
@@ -576,6 +607,7 @@ export const FunctionWorldCaseStudy: React.FC = () => {
 
       {/* BAND 10 — ALL SCREENS STAGGERED SHOWCASE (Crisp White, Zevoa Band 10) */}
       <section className="bg-white px-5 py-16 sm:px-10 sm:py-20">
+        <div className="mx-auto max-w-[1160px]">
         <div className="text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#9e7e1d]">
             07 · Final UI Screens
@@ -611,11 +643,12 @@ export const FunctionWorldCaseStudy: React.FC = () => {
             </div>
           ))}
         </div>
+        </div>
       </section>
 
       {/* BAND 11 — KEY FLOW HIGHLIGHT: MESSAGING & SCHEDULING (Warm Ivory, Zevoa Band 11) */}
       <section className="border-t border-zinc-200/70 bg-[#f7f3e8] px-5 py-16 sm:px-10 sm:py-20">
-        <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-12">
+        <div className="mx-auto grid max-w-[1160px] grid-cols-1 items-center gap-10 md:grid-cols-12">
           <div className="md:col-span-5">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#9e7e1d]">
               08 · Direct Conversion Flow
@@ -631,16 +664,16 @@ export const FunctionWorldCaseStudy: React.FC = () => {
               booking.
             </p>
           </div>
-          <div className="flex items-center justify-center gap-5 md:col-span-7">
+          <div className="flex flex-col items-center justify-center gap-5 sm:flex-row md:col-span-7">
             <PhoneFrame
               src="/projects/function-world/chats.png"
               alt="FunctionWorld Messages Inbox"
-              className="h-[380px] w-[180px] sm:h-[420px] sm:w-[200px]"
+              className="aspect-[9/19] w-[72%] max-w-[200px]"
             />
             <PhoneFrame
               src="/projects/function-world/chat-detail.png"
               alt="FunctionWorld Schedule a Meet Chat"
-              className="h-[380px] w-[180px] translate-y-6 sm:h-[420px] sm:w-[200px]"
+              className="aspect-[9/19] w-[72%] max-w-[200px] sm:translate-y-6"
             />
           </div>
         </div>

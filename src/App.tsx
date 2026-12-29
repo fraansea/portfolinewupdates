@@ -10,6 +10,8 @@ import LenisProvider from "./providers/LenisProvider";
 import ProjectDetails from "./pages/projects/ProjectDetails";
 import ProjectsListing from "./pages/projects/ProjectsListing";
 import Gallery from "./pages/Gallery";
+import AboutPage from "./pages/AboutPage";
+import ContactPage from "./pages/ContactPage";
 import Layout from "./components/Layout";
 import AdminDashboard from "./pages/admin/AdminDashboard";
 
@@ -31,6 +33,8 @@ const App = () => (
               <Route element={<Layout />}>
                 <Route path="/" element={<Index />} />
                 <Route path="/gallery" element={<Gallery />} />
+                <Route path="/about" element={<AboutPage />} />
+                <Route path="/contact" element={<ContactPage />} />
                 <Route path="/projects" element={<ProjectsListing />} />
                 <Route path="/projects/:id" element={<ProjectDetails />} />
 

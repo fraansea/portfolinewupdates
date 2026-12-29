@@ -79,7 +79,8 @@ export const StudioAoiCaseStudy: React.FC = () => {
   return (
     <div className="w-full bg-white font-manrope text-[#0A0A0A]">
       {/* Top utility bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-200/80 px-5 py-4 sm:px-8">
+      <div className="border-b border-zinc-200/80 px-5 py-4 sm:px-8">
+        <div className="mx-auto flex max-w-[1160px] flex-wrap items-center justify-between gap-3">
         <button
           type="button"
           onClick={() => navigate("/projects")}
@@ -101,6 +102,7 @@ export const StudioAoiCaseStudy: React.FC = () => {
             <span>Open Figma</span>
             <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
+        </div>
         </div>
       </div>
 
@@ -138,7 +140,7 @@ export const StudioAoiCaseStudy: React.FC = () => {
       <section className="relative overflow-hidden bg-[#0A0A0A] px-5 py-16 text-white sm:px-10 sm:py-20">
         <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#8C7A6B]/25 blur-3xl" />
 
-        <div className="relative z-10 grid grid-cols-1 items-center gap-10 md:grid-cols-12">
+        <div className="relative z-10 mx-auto grid max-w-[1160px] grid-cols-1 items-center gap-10 md:grid-cols-12">
           <div className="md:col-span-6">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#c7b6a6]">
               01 · Project Overview
@@ -163,12 +165,12 @@ export const StudioAoiCaseStudy: React.FC = () => {
               ].map((stat) => (
                 <div
                   key={stat.label}
-                  className="rounded-2xl border border-white/10 bg-white/[0.04] p-4"
+                  className="rounded-2xl border border-white/10 bg-white/[0.04] p-3 sm:p-4"
                 >
-                  <div className="text-2xl font-bold text-[#eae6df]">
+                  <div className="text-xl font-bold text-[#eae6df] sm:text-2xl">
                     {stat.num}
                   </div>
-                  <div className="mt-0.5 text-[11px] uppercase tracking-[0.12em] text-zinc-400">
+                  <div className="mt-0.5 text-[10px] uppercase tracking-[0.12em] text-zinc-400 sm:text-[11px]">
                     {stat.label}
                   </div>
                 </div>
@@ -208,6 +210,7 @@ export const StudioAoiCaseStudy: React.FC = () => {
 
       {/* BAND 03 — DESIGN PROCESS TIMELINE (Crisp White, Zevoa Band 3) */}
       <section className="border-b border-zinc-100 bg-white px-5 py-16 sm:px-10 sm:py-20">
+        <div className="mx-auto max-w-[1160px]">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8C7A6B]">
@@ -223,7 +226,26 @@ export const StudioAoiCaseStudy: React.FC = () => {
           </div>
         </div>
 
-        <div className="mt-10 rounded-3xl border border-zinc-200 bg-[#f8f6f2] p-5 sm:p-7">
+        {/* Mobile stacked timeline */}
+        <div className="mt-8 space-y-3 sm:hidden">
+          {TIMELINE_PHASES.map((phase, idx) => (
+            <div
+              key={phase.label}
+              className={`flex items-center justify-between gap-3 rounded-2xl border px-4 py-3.5 shadow-sm ${phase.color}`}
+            >
+              <div>
+                <div className="text-sm font-bold">{phase.label}</div>
+                <div className="text-xs opacity-80">{phase.sub}</div>
+              </div>
+              <span className="shrink-0 text-[11px] font-semibold uppercase opacity-75">
+                Wk {idx + 1}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        {/* Desktop Gantt timeline */}
+        <div className="mt-10 hidden rounded-3xl border border-zinc-200 bg-[#f8f6f2] p-5 sm:block sm:p-7">
           <div className="mb-4 grid grid-cols-5 text-[11px] font-semibold uppercase tracking-[0.12em] text-zinc-400">
             <span>Week 1</span>
             <span>Week 2</span>
@@ -241,7 +263,7 @@ export const StudioAoiCaseStudy: React.FC = () => {
                   <span className="truncate text-xs font-bold sm:text-sm">
                     {phase.label}
                   </span>
-                  <span className="hidden truncate text-[11px] opacity-80 sm:inline">
+                  <span className="hidden truncate text-[11px] opacity-80 md:inline">
                     {phase.sub}
                   </span>
                 </div>
@@ -249,10 +271,12 @@ export const StudioAoiCaseStudy: React.FC = () => {
             ))}
           </div>
         </div>
+        </div>
       </section>
 
       {/* BAND 04 — DESIGN PILLARS & VISUAL SHOWCASE (Crisp White, Zevoa Band 4) */}
       <section className="bg-white px-5 py-16 sm:px-10 sm:py-20">
+        <div className="mx-auto max-w-[1160px]">
         <div className="mx-auto max-w-xl text-center">
           <div className="mx-auto flex h-14 w-24 items-center justify-center overflow-hidden rounded-2xl bg-[#111] shadow-md">
             <img
@@ -314,6 +338,7 @@ export const StudioAoiCaseStudy: React.FC = () => {
             ))}
           </div>
         </div>
+        </div>
       </section>
 
       {/* BAND 05 — TILTED EDITORIAL SPOTLIGHT (Warm Travertine, Zevoa Band 5) */}
@@ -335,7 +360,8 @@ export const StudioAoiCaseStudy: React.FC = () => {
       <section className="relative overflow-hidden bg-[#0A0A0A] px-5 py-16 text-white sm:px-10 sm:py-20">
         <div className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#8C7A6B]/20 blur-3xl" />
 
-        <div className="relative z-10 text-center">
+        <div className="relative z-10 mx-auto max-w-[1160px]">
+        <div className="text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#c7b6a6]">
             03 · Understanding the Gap
           </p>
@@ -376,10 +402,12 @@ export const StudioAoiCaseStudy: React.FC = () => {
             </ul>
           </div>
         </div>
+        </div>
       </section>
 
       {/* BAND 07 — USER PERSONA (Crisp White Editorial, Zevoa Band 7) */}
       <section className="border-b border-zinc-100 bg-white px-5 py-16 sm:px-10 sm:py-20">
+        <div className="mx-auto max-w-[1160px]">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8C7A6B]">
           04 · User Persona
         </p>
@@ -438,10 +466,12 @@ export const StudioAoiCaseStudy: React.FC = () => {
             </div>
           </div>
         </div>
+        </div>
       </section>
 
       {/* BAND 08 — INFORMATION ARCHITECTURE HUB (Crisp White, Zevoa Band 8) */}
       <section className="bg-white px-5 py-16 sm:px-10 sm:py-20">
+        <div className="mx-auto max-w-[1160px]">
         <div className="text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8C7A6B]">
             05 · Information Architecture
@@ -480,13 +510,14 @@ export const StudioAoiCaseStudy: React.FC = () => {
             })}
           </div>
         </div>
+        </div>
       </section>
 
       {/* BAND 09 — BRAND & DESIGN SYSTEM (Obsidian Dark, Zevoa Band 9) */}
       <section className="relative overflow-hidden bg-[#0A0A0A] px-5 py-16 text-white sm:px-10 sm:py-20">
         <div className="pointer-events-none absolute left-1/2 top-24 h-80 w-80 -translate-x-1/2 rounded-full bg-[#8C7A6B]/20 blur-3xl" />
 
-        <div className="relative z-10">
+        <div className="relative z-10 mx-auto max-w-[1160px]">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#c7b6a6]">
             06 · Brand &amp; Design System
           </p>
@@ -548,6 +579,7 @@ export const StudioAoiCaseStudy: React.FC = () => {
 
       {/* BAND 10 — FULL DESKTOP PAGES SHOWCASE (Crisp White, Zevoa Band 10) */}
       <section className="bg-white px-5 py-16 sm:px-10 sm:py-20">
+        <div className="mx-auto max-w-[1160px]">
         <div className="text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8C7A6B]">
             07 · Desktop Experience
@@ -567,7 +599,7 @@ export const StudioAoiCaseStudy: React.FC = () => {
             { src: "/projects/studio-aoi/about-full.png", label: "About Us" },
             { src: "/projects/studio-aoi/gallery-full.png", label: "Curated Gallery" },
           ].map((page) => (
-            <div key={page.label} className="flex flex-col items-center gap-3">
+            <div key={page.label} className="mx-auto flex w-full max-w-[340px] flex-col items-center gap-3 sm:max-w-none">
               <div className="w-full overflow-hidden rounded-[20px] border border-zinc-200 bg-zinc-50 shadow-[0_18px_40px_rgba(0,0,0,0.08)]">
                 <img
                   src={page.src}
@@ -582,10 +614,12 @@ export const StudioAoiCaseStudy: React.FC = () => {
             </div>
           ))}
         </div>
+        </div>
       </section>
 
       {/* BAND 11 — RESPONSIVE MOBILE EXPERIENCE (Warm Travertine, Zevoa Band 11) */}
       <section className="border-t border-zinc-200/70 bg-[#f3f0ea] px-5 py-16 sm:px-10 sm:py-20">
+        <div className="mx-auto max-w-[1160px]">
         <div className="text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8C7A6B]">
             08 · Mobile Responsive System
@@ -616,6 +650,7 @@ export const StudioAoiCaseStudy: React.FC = () => {
               <span className="text-xs font-semibold text-zinc-700">{m.label}</span>
             </div>
           ))}
+        </div>
         </div>
       </section>
 

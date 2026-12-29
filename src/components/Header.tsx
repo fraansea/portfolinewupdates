@@ -1,215 +1,259 @@
-import React, { useEffect, useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import React, { useState } from "react";
+import { Volume2, VolumeX } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
+import { isSoundEnabled, playTick, setSoundEnabled } from "@/lib/zineSound";
 
-const RESUME_PATH = "/Francis Gigi Resume.pdf";
-const WHATSAPP_URL = "https://wa.me/+919495703736";
+const StarburstSoundIcon: React.FC<{ active: boolean }> = ({ active }) => (
+  <span className="relative inline-flex h-10 w-10 items-center justify-center">
+    <svg
+      viewBox="0 0 48 48"
+      aria-hidden="true"
+      className="animate-zine-spin-slow h-10 w-10"
+    >
+      <path
+        d="M24 2l4.8 4.4 6.4-1.2 2.2 6.1 6.3 1.7-.7 6.5 4.6 4.5-4.6 4.5.7 6.5-6.3 1.7-2.2 6.1-6.4-1.2L24 46l-4.8-4.4-6.4 1.2-2.2-6.1-6.3-1.7.7-6.5L.4 24l4.6-4.5-.7-6.5 6.3-1.7 2.2-6.1 6.4 1.2L24 2z"
+        fill="#AFAEEF"
+        stroke="#000000"
+        strokeWidth="1.4"
+      />
+    </svg>
+    <span className="absolute inset-0 flex items-center justify-center text-black">
+      {active ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
+    </span>
+  </span>
+);
 
-function useThrissurTime() {
-  const format = () =>
-    new Intl.DateTimeFormat("en-GB", {
-      timeZone: "Asia/Kolkata",
-      hour: "2-digit",
-      minute: "2-digit",
-      hour12: false,
-    }).format(new Date());
+const TabUnderline: React.FC = () => (
+  <svg
+    viewBox="0 0 120 12"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+    className="zine-tab-underline pointer-events-none absolute -bottom-1.5 left-[-4%] h-[7px] w-[108%]"
+  >
+    <path
+      d="M2 8 C 22 2, 40 10, 62 6 C 84 2, 102 9, 118 5"
+      fill="none"
+      stroke="#000"
+      strokeWidth="2.4"
+      strokeLinecap="round"
+    />
+  </svg>
+);
 
-  const [time, setTime] = useState<string>(() => format());
-
-  useEffect(() => {
-    const id = window.setInterval(() => setTime(format()), 15000);
-    return () => window.clearInterval(id);
-  }, []);
-
-  return time;
-}
+const SUB_TABS = [
+  {
+    to: "/projects",
+    match: (p: string) => p.startsWith("/projects"),
+    num: "01",
+    label: "Work",
+    shortLabel: "Work",
+    color: "#FFFFFF",
+    idleColor: "#FF7E4D",
+  },
+  {
+    to: "/gallery",
+    match: (p: string) => p === "/gallery",
+    num: "02",
+    label: "Photographs",
+    shortLabel: "Photos",
+    color: "#FFF5B5",
+    idleColor: "#FFF5B5",
+  },
+  {
+    to: "/about",
+    match: (p: string) => p === "/about",
+    num: "03",
+    label: "About",
+    shortLabel: "About",
+    color: "#CAE5F0",
+    idleColor: "#CAE5F0",
+  },
+  {
+    to: "/contact",
+    match: (p: string) => p === "/contact",
+    num: "04",
+    label: "Contact",
+    shortLabel: "Contact",
+    color: "#FFD6EC",
+    idleColor: "#FFD6EC",
+  },
+];
 
 export const Header: React.FC = () => {
-  const location = useLocation();
-  const navigate = useNavigate();
-  const [scrolled, setScrolled] = useState(false);
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const time = useThrissurTime();
+  const { pathname } = useLocation();
+  const [soundOn, setSoundOn] = useState(() => isSoundEnabled());
+  const isHome = pathname === "/";
+  const isWorkPage = pathname.startsWith("/projects");
+  const isGalleryPage = pathname === "/gallery";
+  const isAboutPage = pathname === "/about";
+  const isContactPage = pathname === "/contact";
+  const usesWhiteCanvas =
+    isWorkPage || isGalleryPage || isAboutPage || isContactPage;
+  const homePillColor = isGalleryPage
+    ? "#FFF5B5"
+    : isAboutPage
+      ? "#CAE5F0"
+      : isContactPage
+        ? "#FFD6EC"
+        : "#FF7E4D";
 
-  useEffect(() => {
-    const onScroll = () => {
-      const threshold = location.pathname === "/" ? window.innerHeight * 5.1 : 18;
-      setScrolled(window.scrollY > threshold);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [location.pathname]);
-
-  const scrollToSection = (sectionId: string) => {
-    setIsMenuOpen(false);
-    if (location.pathname !== "/") {
-      navigate("/");
-      window.setTimeout(() => {
-        document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
-      }, 120);
-      return;
-    }
-    document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
+  const toggleSound = () => {
+    const next = !soundOn;
+    setSoundEnabled(next);
+    setSoundOn(next);
   };
 
-  return (
-    <header
-      className={`fixed left-0 right-0 top-0 z-40 w-full transition-all duration-300 ${
-        scrolled
-          ? "border-b border-[rgba(22,22,26,0.1)] bg-[#EFECE6]/90 backdrop-blur-md"
-          : "border-b border-transparent bg-transparent"
-      }`}
-    >
-      <div className="mx-auto grid h-[72px] w-full max-w-[1360px] grid-cols-[1fr_auto] items-center px-5 sm:px-8 lg:grid-cols-[1fr_auto_1fr]">
-        {/* Left identity */}
-        <Link
-          to="/"
-          onClick={() => setIsMenuOpen(false)}
-          className="flex flex-col justify-self-start leading-[1.15] text-[#16161A] no-underline"
-        >
-          <span className="font-sans text-[15px] font-semibold tracking-[-0.01em]">
+  /* Subpages use the exact anishdesignn.com/work curved folder-tab strip */
+  if (!isHome) {
+    return (
+      <header className="fixed left-0 right-0 top-0 z-50 h-[76px] w-full bg-[#F5F5F5]">
+        <div className="mx-auto flex h-full w-full items-end justify-start gap-2 px-3 pt-4 sm:gap-4 sm:px-8 lg:px-14">
+          {/* Left Home Pill matching current page accent with tab-bounce */}
+          <Link
+            to="/"
+            onClick={() => playTick(480)}
+            style={{ backgroundColor: homePillColor }}
+            className="zine-tab-bounce mb-2.5 inline-flex shrink-0 items-center rounded-full px-3.5 py-2 font-mono text-[10px] font-bold uppercase tracking-[-0.02em] text-black no-underline sm:mb-3 sm:px-5 sm:text-[11px]"
+          >
             Francis Gigi
-          </span>
-          <span className="font-sans text-[12.5px] text-[#9A99A0]">
-            Product &amp; brand designer
-          </span>
-        </Link>
+          </Link>
 
-        {/* Center editorial nav */}
-        <nav
-          aria-label="Primary navigation"
-          className="hidden items-center gap-6 lg:flex"
-        >
+          {/* Connected Curved SVG Folder Tabs */}
+          <nav
+            aria-label="Folder navigation"
+            className="no-scrollbar flex min-w-0 flex-1 items-end overflow-x-auto sm:flex-none sm:overflow-visible"
+          >
+            {SUB_TABS.map((tab, idx) => {
+              const active = tab.match(pathname);
+              const fill = active
+                ? usesWhiteCanvas
+                  ? "#FFFFFF"
+                  : tab.color
+                : tab.idleColor;
+
+              return (
+                <Link
+                  key={tab.to}
+                  to={tab.to}
+                  onClick={() => playTick(460 + idx * 45)}
+                  style={{ zIndex: active ? 20 : 10 - idx }}
+                  className={`relative -ml-3 inline-flex shrink-0 items-center justify-center font-mono uppercase text-black no-underline first:ml-0 sm:-ml-5 ${
+                    active
+                      ? "h-[54px] min-w-[82px] px-5 sm:h-[60px] sm:min-w-[164px] sm:px-8"
+                      : "zine-tab-bounce h-[40px] min-w-[66px] px-4 sm:h-[44px] sm:min-w-[146px] sm:px-7"
+                  }`}
+                >
+                  {/* Curved trapezoid SVG tab shape matching SectionLayout */}
+                  <svg
+                    viewBox="0 0 220 68"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 h-full w-full"
+                  >
+                    <path
+                      d="M0 68 L14 14 C 17 4, 24 0, 34 0 L186 0 C 196 0, 203 4, 206 14 L220 68 Z"
+                      fill={fill}
+                    />
+                  </svg>
+
+                  <span
+                    className={`relative z-10 inline-flex items-center whitespace-nowrap ${
+                      active
+                        ? "text-[12px] font-bold tracking-[-0.03em] sm:text-[18px]"
+                        : "text-[9px] font-semibold tracking-[0.01em] text-black/90 sm:text-[10.5px]"
+                    }`}
+                  >
+                    {active ? (
+                      <span>{tab.shortLabel}</span>
+                    ) : (
+                      <>
+                        <span className="hidden md:inline">
+                          {tab.num} {tab.label}
+                        </span>
+                        <span className="md:hidden">{tab.shortLabel}</span>
+                        <TabUnderline />
+                      </>
+                    )}
+                  </span>
+                </Link>
+              );
+            })}
+          </nav>
+
+          {/* Right sound toggle on desktop */}
+          <button
+            type="button"
+            onClick={toggleSound}
+            aria-label={soundOn ? "Mute interface sounds" : "Enable interface sounds"}
+            className="mb-2.5 ml-auto hidden shrink-0 cursor-pointer bg-transparent p-0 transition-transform hover:scale-105 md:inline-flex"
+          >
+            <StarburstSoundIcon active={soundOn} />
+          </button>
+        </div>
+      </header>
+    );
+  }
+
+  /* Home / Header matching Figma 390w (64px) & 1440w (76px) proportions */
+  return (
+    <header className="fixed left-0 right-0 top-0 z-50 h-[64px] w-full border-b border-black bg-[#F5F5F5] md:h-[76px]">
+      <div className="mx-auto flex h-full w-full items-center justify-between gap-3 px-4 sm:px-8 md:px-10 lg:px-[6.3%]">
+        <div className="flex items-center gap-3 sm:gap-5">
+          <Link
+            to="/"
+            onClick={() => playTick(500)}
+            className="flex items-center gap-4 text-black no-underline md:gap-8"
+          >
+            <span className="whitespace-nowrap font-mono text-[19px] font-normal uppercase tracking-[-0.05em] md:text-[26px]">
+              Francis Gigi
+            </span>
+            <span className="hidden flex-col font-mono text-[10.5px] font-normal uppercase leading-[1.28] tracking-[0.09em] text-black/85 md:flex">
+              <span>Product design /</span>
+              <span>UI/UX / Branding</span>
+            </span>
+          </Link>
+
+          {/* Mobile starburst sound toggle right beside name (exact Figma 390w) */}
+          <button
+            type="button"
+            onClick={toggleSound}
+            aria-label={soundOn ? "Mute interface sounds" : "Enable interface sounds"}
+            title={soundOn ? "Sound on" : "Sound off"}
+            className="inline-flex cursor-pointer bg-transparent p-0 transition-transform hover:scale-105 active:scale-95 md:hidden"
+          >
+            <StarburstSoundIcon active={soundOn} />
+          </button>
+        </div>
+
+        {/* Mobile right-aligned 3-line role subtitle */}
+        <span className="flex flex-col text-right font-mono text-[8.5px] font-normal uppercase leading-[1.24] tracking-[0.06em] text-black/90 md:hidden">
+          <span>Product Design</span>
+          <span>UI/UX</span>
+          <span>Branding</span>
+        </span>
+
+        {/* Desktop right-side sound toggle + portfolio index badge */}
+        <div className="hidden items-center gap-4 md:flex">
+          <button
+            type="button"
+            onClick={toggleSound}
+            aria-label={soundOn ? "Mute interface sounds" : "Enable interface sounds"}
+            title={soundOn ? "Sound on" : "Sound off"}
+            className="cursor-pointer bg-transparent p-0 transition-transform hover:scale-105 active:scale-95"
+          >
+            <StarburstSoundIcon active={soundOn} />
+          </button>
+
           <Link
             to="/projects"
-            className="folia-nav-link"
-            data-active={location.pathname.startsWith("/projects")}
+            onClick={() => playTick(520)}
+            className="zine-tab-bounce flex flex-col rounded-[8px] border border-black bg-transparent px-4 py-1.5 text-center font-mono text-[10.5px] font-normal uppercase leading-[1.3] tracking-[0.08em] text-black no-underline transition-colors hover:bg-black hover:text-white"
           >
-            Index
+            <span>Portfolio Index</span>
+            <span>2026 . Ver . 02</span>
           </Link>
-          <button
-            type="button"
-            onClick={() => scrollToSection("about")}
-            className="folia-nav-link cursor-pointer bg-transparent"
-          >
-            About
-          </button>
-          <button
-            type="button"
-            onClick={() => scrollToSection("services")}
-            className="folia-nav-link cursor-pointer bg-transparent"
-          >
-            Services
-          </button>
-          <Link
-            to="/gallery"
-            className="folia-nav-link"
-            data-active={location.pathname === "/gallery"}
-          >
-            Gallery
-          </Link>
-          <a
-            href={RESUME_PATH}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="folia-nav-link"
-          >
-            Résumé
-          </a>
-        </nav>
-
-        {/* Right live clock + CTA */}
-        <div className="hidden items-center gap-4 justify-self-end lg:flex">
-          <span className="whitespace-nowrap font-sans text-[13px] text-[#9A99A0]">
-            <strong className="font-medium tabular-nums text-[#16161A]">
-              {time}
-            </strong>{" "}
-            Thrissur
-          </span>
-          <a
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex h-[34px] items-center gap-1.5 whitespace-nowrap rounded-full bg-[#16161A] px-4 font-sans text-[12.5px] font-medium text-[#EFECE6] transition-colors hover:bg-[#9B1C31]"
-          >
-            <span>Let’s talk</span>
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </a>
         </div>
-
-        {/* Mobile menu trigger */}
-        <button
-          type="button"
-          onClick={() => setIsMenuOpen((prev) => !prev)}
-          aria-label={isMenuOpen ? "Close menu" : "Open menu"}
-          className="inline-flex h-10 w-10 items-center justify-center justify-self-end rounded-full border border-[rgba(22,22,26,0.14)] text-[#16161A] lg:hidden"
-        >
-          {isMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-        </button>
       </div>
-
-      {/* Mobile drawer */}
-      {isMenuOpen && (
-        <div className="border-t border-[rgba(22,22,26,0.1)] bg-[#FBFAF7] px-6 py-7 lg:hidden">
-          <div className="flex flex-col gap-4">
-            <Link
-              to="/projects"
-              onClick={() => setIsMenuOpen(false)}
-              className="border-b border-[rgba(22,22,26,0.08)] pb-3 font-serif text-[26px] font-light text-[#16161A]"
-            >
-              Index
-            </Link>
-            <button
-              type="button"
-              onClick={() => scrollToSection("about")}
-              className="border-b border-[rgba(22,22,26,0.08)] pb-3 text-left font-serif text-[26px] font-light text-[#16161A]"
-            >
-              About
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollToSection("services")}
-              className="border-b border-[rgba(22,22,26,0.08)] pb-3 text-left font-serif text-[26px] font-light text-[#16161A]"
-            >
-              Services
-            </button>
-            <Link
-              to="/gallery"
-              onClick={() => setIsMenuOpen(false)}
-              className="border-b border-[rgba(22,22,26,0.08)] pb-3 font-serif text-[26px] font-light text-[#16161A]"
-            >
-              Gallery
-            </Link>
-            <a
-              href={RESUME_PATH}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setIsMenuOpen(false)}
-              className="border-b border-[rgba(22,22,26,0.08)] pb-3 font-serif text-[26px] font-light text-[#16161A]"
-            >
-              Résumé
-            </a>
-          </div>
-          <div className="mt-6 flex items-center justify-between">
-            <span className="font-sans text-[13px] text-[#9A99A0]">
-              <strong className="font-medium tabular-nums text-[#16161A]">
-                {time}
-              </strong>{" "}
-              Thrissur
-            </span>
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[#16161A] px-5 font-sans text-[13px] font-medium text-[#EFECE6]"
-            >
-              <span>Let’s talk</span>
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </a>
-          </div>
-        </div>
-      )}
     </header>
   );
 };

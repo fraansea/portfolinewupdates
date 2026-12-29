@@ -12,7 +12,7 @@ import {
 
 const RESUME_PATH = "/Francis Gigi Resume.pdf";
 const RESUME_FILENAME = "Francis-Gigi-Resume.pdf";
-const EMAIL = "francisgigi19@gmail.com";
+const EMAIL = "francis19gigi21@gmail.com";
 const WHATSAPP_URL = "https://wa.me/+919495703736";
 const AVATAR_URL =
   "https://cdn.builder.io/api/v1/image/assets/75b8460b6ce84d6296a26b9d9db8bac5/b284fec22e4056f40d299282ece95dba8a6e297f?placeholderIfAbsent=true";
@@ -546,7 +546,7 @@ export const ScrollBook: React.FC = () => {
             to="/gallery"
             className="inline-flex items-center gap-1.5 font-sans text-[12px] font-medium text-[#16161A] underline underline-offset-4 transition-colors hover:text-[#9B1C31]"
           >
-            <span>Explore all 98 frames</span>
+            <span>Explore all 96 frames</span>
             <ArrowUpRight className="h-3.5 w-3.5" />
           </Link>
         </div>

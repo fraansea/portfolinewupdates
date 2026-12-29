@@ -110,7 +110,7 @@ export const About: React.FC = () => {
               </div>
               <Link to="/gallery" className="group no-underline">
                 <p className="font-serif text-[clamp(30px,3.2vw,42px)] font-light leading-none tabular-nums text-[#16161A] transition-colors group-hover:text-[#9B1C31]">
-                  98
+                  96
                 </p>
                 <p className="mt-2 font-sans text-[12.5px] text-[#5C5B63] group-hover:text-[#9B1C31]">
                   gallery frames
