@@ -280,24 +280,22 @@ function getBandShift(idx: number, hovered: number | null): string {
   return "translate3d(0, 12px, 0)";
 }
 
+const SHOW_FOLDER_WALKER = false;
+
 export const Index: React.FC = () => {
   const [slideIdx, setSlideIdx] = useState(0);
   const [flashKey, setFlashKey] = useState(0);
   const [hovered, setHovered] = useState<number | null>(null);
   const [parallax, setParallax] = useState({ x: 0, y: 0 });
   const [scrollCount, setScrollCount] = useState(0);
-  const [popItems, setPopItems] = useState<GridPopItem[]>([
-    { id: 1, entry: POP_DECK[1], x: 18, y: 48, rot: -10, isStatic: true },
-    { id: 2, entry: POP_DECK[3], x: 76, y: 34, rot: 12, isStatic: true },
-    { id: 3, entry: POP_DECK[0], x: 60, y: 48, rot: -5, isStatic: true },
-  ]);
+  const [popItems, setPopItems] = useState<GridPopItem[]>([]);
   const popSeqRef = useRef(0);
   const popIdRef = useRef(10);
   const lastSpawnRef = useRef(0);
   const lastDragPointRef = useRef<{ x: number; y: number } | null>(null);
   const didDragRef = useRef(false);
   const deskRef = useRef<HTMLDivElement>(null);
-  const timersRef = useRef<number[]>([]);
+  const idleTimerRef = useRef<number | null>(null);
   const [time, setTime] = useState(() =>
     new Intl.DateTimeFormat("en-GB", {
       timeZone: "Asia/Kolkata",
@@ -307,54 +305,83 @@ export const Index: React.FC = () => {
     }).format(new Date()),
   );
 
-  const spawnPop = useCallback((count = 1, customCoords?: { x: number; y: number }) => {
-    const newItems: GridPopItem[] = [];
-    for (let i = 0; i < count; i++) {
-      const idx = popSeqRef.current;
-      const slot = GRID_SLOTS[idx % GRID_SLOTS.length];
-      const entry = POP_DECK[idx % POP_DECK.length];
-      popSeqRef.current += 1;
-      const id = popIdRef.current++;
-      const jitterX = ((idx * 7) % 7) - 3;
-      const jitterY = ((idx * 5) % 7) - 3;
-      newItems.push({
-        id,
-        entry,
-        x: customCoords ? customCoords.x : slot.x + jitterX,
-        y: customCoords ? customCoords.y : slot.y + jitterY,
-        rot: slot.rot + ((idx % 3) - 1) * 3,
-      });
-
-      const tid = window.setTimeout(() => {
-        setPopItems((prev) => prev.filter((item) => item.id !== id));
-      }, 4250);
-      timersRef.current.push(tid);
+  const clearPopsNow = useCallback(() => {
+    if (idleTimerRef.current !== null) {
+      window.clearTimeout(idleTimerRef.current);
+      idleTimerRef.current = null;
     }
-
-    setScrollCount((c) => c + count);
-    setPopItems((prev) => {
-      const dynamicOnly = prev.filter((p) => !p.isStatic);
-      return [...dynamicOnly, ...newItems].slice(-10);
-    });
-    playTick(430 + ((popSeqRef.current % 6) * 45));
+    setPopItems([]);
   }, []);
+
+  const scheduleIdleClear = useCallback((delayMs = 350) => {
+    if (idleTimerRef.current !== null) {
+      window.clearTimeout(idleTimerRef.current);
+    }
+    idleTimerRef.current = window.setTimeout(() => {
+      idleTimerRef.current = null;
+      setPopItems([]);
+    }, delayMs);
+  }, []);
+
+  const spawnPop = useCallback(
+    (count = 1, customCoords?: { x: number; y: number }, clearAfterMs = 350) => {
+      const newItems: GridPopItem[] = [];
+      for (let i = 0; i < count; i++) {
+        const idx = popSeqRef.current;
+        const slot = GRID_SLOTS[idx % GRID_SLOTS.length];
+        const entry = POP_DECK[idx % POP_DECK.length];
+        popSeqRef.current += 1;
+        const id = popIdRef.current++;
+        const jitterX = ((idx * 7) % 7) - 3;
+        const jitterY = ((idx * 5) % 7) - 3;
+        newItems.push({
+          id,
+          entry,
+          x: customCoords ? customCoords.x : slot.x + jitterX,
+          y: customCoords ? customCoords.y : slot.y + jitterY,
+          rot: slot.rot + ((idx % 3) - 1) * 3,
+        });
+      }
+
+      scheduleIdleClear(clearAfterMs);
+      setScrollCount((c) => c + count);
+      setPopItems((prev) => [...prev, ...newItems].slice(-10));
+      playTick(430 + ((popSeqRef.current % 6) * 45));
+    },
+    [scheduleIdleClear],
+  );
 
   useEffect(() => {
     const handleWheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaY) < 2 && Math.abs(e.deltaX) < 2) return;
+      scheduleIdleClear(350);
       const now = Date.now();
       if (now - lastSpawnRef.current < 130) return;
-      if (Math.abs(e.deltaY) < 4 && Math.abs(e.deltaX) < 4) return;
       lastSpawnRef.current = now;
-      spawnPop(Math.abs(e.deltaY) > 36 ? 2 : 1);
+      spawnPop(Math.abs(e.deltaY) > 36 ? 2 : 1, undefined, 350);
+    };
+
+    const handleScroll = () => {
+      scheduleIdleClear(350);
+    };
+
+    const handleBlur = () => {
+      clearPopsNow();
     };
 
     window.addEventListener("wheel", handleWheel, { passive: true });
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("blur", handleBlur);
     return () => {
       window.removeEventListener("wheel", handleWheel);
-      timersRef.current.forEach((t) => window.clearTimeout(t));
-      timersRef.current = [];
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("blur", handleBlur);
+      if (idleTimerRef.current !== null) {
+        window.clearTimeout(idleTimerRef.current);
+        idleTimerRef.current = null;
+      }
     };
-  }, [spawnPop]);
+  }, [clearPopsNow, scheduleIdleClear, spawnPop]);
 
   useEffect(() => {
     const slideId = window.setInterval(() => {
@@ -432,6 +459,9 @@ export const Index: React.FC = () => {
           }
 
           const dist = Math.hypot(e.clientX - last.x, e.clientY - last.y);
+          if (dist > 3) {
+            scheduleIdleClear(350);
+          }
           const minDist = isPressDrag ? 68 : 145;
           const minDelay = isPressDrag ? 110 : 240;
           const now = Date.now();
@@ -444,10 +474,14 @@ export const Index: React.FC = () => {
           const rect = e.currentTarget.getBoundingClientRect();
           const x = Math.min(92, Math.max(8, ((e.clientX - rect.left) / rect.width) * 100));
           const y = Math.min(72, Math.max(24, ((e.clientY - rect.top) / rect.height) * 100));
-          spawnPop(1, { x, y });
+          spawnPop(1, { x, y }, 350);
+        }}
+        onPointerUp={() => {
+          scheduleIdleClear(260);
         }}
         onPointerLeave={() => {
           lastDragPointRef.current = null;
+          clearPopsNow();
         }}
         onClick={(e) => {
           if (didDragRef.current) {
@@ -457,13 +491,17 @@ export const Index: React.FC = () => {
           const rect = e.currentTarget.getBoundingClientRect();
           const x = Math.min(90, Math.max(10, ((e.clientX - rect.left) / rect.width) * 100));
           const y = Math.min(72, Math.max(24, ((e.clientY - rect.top) / rect.height) * 100));
-          spawnPop(1, { x, y });
+          spawnPop(1, { x, y }, 550);
         }}
         onTouchMove={() => {
+          scheduleIdleClear(350);
           const now = Date.now();
           if (now - lastSpawnRef.current < 160) return;
           lastSpawnRef.current = now;
-          spawnPop(1);
+          spawnPop(1, undefined, 350);
+        }}
+        onTouchEnd={() => {
+          scheduleIdleClear(260);
         }}
         className="relative z-[5] flex min-h-[138px] w-full flex-1 cursor-crosshair select-none flex-col justify-between px-4 pb-2 pt-2.5 active:cursor-grabbing md:min-h-0 md:px-10 md:pb-2 md:pt-3 lg:px-[6.3%]"
       >
@@ -598,12 +636,14 @@ export const Index: React.FC = () => {
             mobileStep={0}
             overlay={
               <>
-                <FolderWalker
-                  desktopPath={WORK_TOP_DESKTOP}
-                  mobilePath={WORK_TOP_MOBILE}
-                  minProgress={0.03}
-                  maxProgress={0.74}
-                />
+                {SHOW_FOLDER_WALKER && (
+                  <FolderWalker
+                    desktopPath={WORK_TOP_DESKTOP}
+                    mobilePath={WORK_TOP_MOBILE}
+                    minProgress={0.03}
+                    maxProgress={0.74}
+                  />
+                )}
                 <PurpleMascot parallax={parallax} />
               </>
             }
