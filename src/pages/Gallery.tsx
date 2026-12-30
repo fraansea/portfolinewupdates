@@ -4,6 +4,19 @@ import { getGalleryImages, type GalleryImageItem } from "@/lib/adminStorage";
 import { getDefaultGalleryImages } from "@/lib/galleryDefaults";
 import { StoredImage } from "@/components/StoredImage";
 import { playTick } from "@/lib/zineSound";
+import { GridShootingStars } from "@/components/GridShootingStars";
+
+const GALLERY_STAR_PALETTE = [
+  "24, 24, 28", // Charcoal Ink
+  "82, 82, 90", // Graphite
+  "128, 128, 136", // Soft Pencil Grey
+];
+
+const GALLERY_GRID_STYLE: React.CSSProperties = {
+  backgroundImage:
+    "linear-gradient(to right, rgba(0,0,0,0.038) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,0.038) 1px, transparent 1px)",
+  backgroundSize: "140px 140px",
+};
 
 const EMAIL = "francis19gigi21@gmail.com";
 const LINKEDIN_URL =
@@ -75,37 +88,48 @@ const PhotoTile: React.FC<TileProps> = ({
   className = "",
   onOpen,
   accessory,
-}) => (
-  <div className={`group relative min-h-0 min-w-0 ${className}`}>
-    {accessory === "paperclip-right" && (
-      <Paperclip className="-right-6 top-[22%] hidden h-9 w-16 rotate-[72deg] group-hover:rotate-[78deg] md:block" />
-    )}
-    {accessory === "paperclip-top" && (
-      <Paperclip className="-top-4 left-[14%] hidden h-9 w-16 rotate-[108deg] group-hover:rotate-[114deg] md:block" />
-    )}
-    {accessory === "tape-top" && (
-      <MaskingTape className="-top-3 left-1/2 hidden -translate-x-1/2 rotate-[2.5deg] md:block" />
-    )}
+}) => {
+  const hoverTilt =
+    index % 2 === 0 ? "group-hover:rotate-[0.45deg]" : "group-hover:-rotate-[0.45deg]";
 
-    <button
-      type="button"
-      onClick={() => {
-        playTick(500);
-        onOpen(index);
-      }}
-      className="block h-full w-full overflow-hidden rounded-[12px] border border-black/[0.06] bg-[#F5F5F5] focus:outline-none focus-visible:ring-2 focus-visible:ring-black sm:rounded-[14px]"
-      aria-label={`Open photograph ${index + 1} in full view`}
-    >
-      <StoredImage
-        src={item.src}
-        alt={`Photograph ${index + 1}`}
-        loading={eager ? "eager" : "lazy"}
-        decoding="async"
-        className="block h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.035]"
-      />
-    </button>
-  </div>
-);
+  return (
+    <div className={`group relative min-h-0 min-w-0 ${className}`}>
+      {accessory === "paperclip-right" && (
+        <span className="animate-zine-clip-sway pointer-events-none absolute -right-6 top-[22%] z-20 hidden h-9 w-16 md:block">
+          <Paperclip className="inset-0 h-9 w-16 rotate-[72deg] group-hover:rotate-[78deg]" />
+        </span>
+      )}
+      {accessory === "paperclip-top" && (
+        <span className="animate-zine-clip-sway pointer-events-none absolute -top-4 left-[14%] z-20 hidden h-9 w-16 md:block">
+          <Paperclip className="inset-0 h-9 w-16 rotate-[108deg] group-hover:rotate-[114deg]" />
+        </span>
+      )}
+      {accessory === "tape-top" && (
+        <span className="animate-zine-clip-sway pointer-events-none absolute -top-3 left-1/2 z-20 hidden h-7 w-28 -translate-x-1/2 md:block">
+          <MaskingTape className="inset-0 rotate-[2.5deg]" />
+        </span>
+      )}
+
+      <button
+        type="button"
+        onClick={() => {
+          playTick(500);
+          onOpen(index);
+        }}
+        className={`block h-full w-full overflow-hidden rounded-[12px] border border-black/[0.06] bg-[#F5F5F5] transition-transform duration-500 ease-out group-hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-black sm:rounded-[14px] ${hoverTilt}`}
+        aria-label={`Open photograph ${index + 1} in full view`}
+      >
+        <StoredImage
+          src={item.src}
+          alt={`Photograph ${index + 1}`}
+          loading={eager ? "eager" : "lazy"}
+          decoding="async"
+          className="block h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+        />
+      </button>
+    </div>
+  );
+};
 
 interface BentoChunk {
   kind: "pair" | "mosaic" | "trio" | "tail";
@@ -220,14 +244,18 @@ export const Gallery: React.FC = () => {
   }, [selectedIndex, closeLightbox, showPrev, showNext]);
 
   return (
-    <section
-      className="relative min-h-[calc(100svh-76px)] w-full bg-white px-5 pb-16 pt-10 text-black sm:px-10 sm:pt-14 lg:px-16"
-      style={{
-        backgroundImage:
-          "linear-gradient(to right, rgba(0,0,0,0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,0.035) 1px, transparent 1px)",
-        backgroundSize: "140px 140px",
-      }}
-    >
+    <section className="relative min-h-[calc(100svh-76px)] w-full bg-white px-5 pb-16 pt-10 text-black sm:px-10 sm:pt-14 lg:px-16">
+      {/* Subtle drifting 140px drafting grid + locked streaks, nodes & ticks */}
+      <GridShootingStars
+        gridSize={140}
+        gridStyle={GALLERY_GRID_STYLE}
+        palette={GALLERY_STAR_PALETTE}
+        count={7}
+        nodeCount={9}
+        tickCount={5}
+        horizontalBias={0.5}
+      />
+
       {/* Subtle vertical version stamp matching /projects, /about, /contact */}
       <span
         aria-hidden="true"
@@ -237,7 +265,7 @@ export const Gallery: React.FC = () => {
         2026 . Ver . 02
       </span>
 
-      <div className="mx-auto w-full max-w-[1160px]">
+      <div className="relative z-[1] mx-auto w-full max-w-[1160px]">
         {/* Editorial header row matching anishdesignn.com/archive */}
         <header className="grid grid-cols-1 items-end gap-6 pb-10 sm:pb-12 lg:grid-cols-[auto_1fr_auto] lg:gap-8">
           <div className="flex flex-wrap items-center gap-4">

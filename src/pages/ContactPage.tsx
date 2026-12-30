@@ -1,6 +1,19 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Check, Download } from "lucide-react";
 import { playTick } from "@/lib/zineSound";
+import { GridShootingStars } from "@/components/GridShootingStars";
+
+const CONTACT_STAR_PALETTE = [
+  "24, 24, 28", // Charcoal Ink
+  "82, 82, 90", // Graphite
+  "128, 128, 136", // Soft Pencil Grey
+];
+
+const CONTACT_GRID_STYLE: React.CSSProperties = {
+  backgroundImage:
+    "linear-gradient(to right, rgba(0,0,0,0.038) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,0.038) 1px, transparent 1px)",
+  backgroundSize: "140px 140px",
+};
 
 const EMAIL = "francis19gigi21@gmail.com";
 const WHATSAPP_URL = "https://wa.me/+919495703736";
@@ -133,14 +146,18 @@ export const ContactPage: React.FC = () => {
   };
 
   return (
-    <section
-      className="relative flex min-h-[calc(100svh-76px)] w-full flex-col justify-between bg-white text-black"
-      style={{
-        backgroundImage:
-          "linear-gradient(to right, rgba(0,0,0,0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,0.035) 1px, transparent 1px)",
-        backgroundSize: "140px 140px",
-      }}
-    >
+    <section className="relative flex min-h-[calc(100svh-76px)] w-full flex-col justify-between bg-white text-black">
+      {/* Subtle drifting 140px drafting grid + locked streaks, nodes & ticks */}
+      <GridShootingStars
+        gridSize={140}
+        gridStyle={CONTACT_GRID_STYLE}
+        palette={CONTACT_STAR_PALETTE}
+        count={6}
+        nodeCount={7}
+        tickCount={4}
+        horizontalBias={0.5}
+      />
+
       <h1 className="sr-only">Contact Francis Gigi</h1>
 
       {/* Vertical version stamp matching /projects & /about */}
@@ -152,7 +169,7 @@ export const ContactPage: React.FC = () => {
         2026 . Ver . 02
       </span>
 
-      <div className="mx-auto flex w-full max-w-[1220px] flex-1 flex-col justify-between px-6 pb-7 pt-10 sm:px-10 sm:pt-11 lg:px-16">
+      <div className="relative z-[1] mx-auto flex w-full max-w-[1220px] flex-1 flex-col justify-between px-6 pb-7 pt-10 sm:px-10 sm:pt-11 lg:px-16">
         {/* Top Row: LET'S TALK + HWC Crosshair Emblem */}
         <div className="flex items-start justify-between gap-6">
           <div className="relative inline-block">

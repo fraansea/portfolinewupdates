@@ -4,6 +4,19 @@ import { getProjects, type ProjectDataInterface } from "@/lib/projectData";
 import { StoredImage } from "@/components/StoredImage";
 import { Reveal } from "@/components/Reveal";
 import { playTick } from "@/lib/zineSound";
+import { GridShootingStars } from "@/components/GridShootingStars";
+
+const WORK_STAR_PALETTE = [
+  "24, 24, 28", // Charcoal Ink
+  "82, 82, 90", // Graphite
+  "128, 128, 136", // Soft Pencil Grey
+];
+
+const WORK_GRID_STYLE: React.CSSProperties = {
+  backgroundImage:
+    "linear-gradient(to right, rgba(0,0,0,0.038) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,0.038) 1px, transparent 1px)",
+  backgroundSize: "140px 140px",
+};
 
 const EMAIL = "francis19gigi21@gmail.com";
 const LINKEDIN_URL =
@@ -46,14 +59,18 @@ const ProjectsListing: React.FC = () => {
   const projects = useMemo(() => sortProjects(getProjects()), []);
 
   return (
-    <section
-      className="relative min-h-[calc(100svh-76px)] w-full bg-white px-5 pb-16 pt-10 text-black sm:px-10 sm:pt-14 lg:px-20"
-      style={{
-        backgroundImage:
-          "linear-gradient(to right, rgba(0,0,0,0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,0.035) 1px, transparent 1px)",
-        backgroundSize: "140px 140px",
-      }}
-    >
+    <section className="relative min-h-[calc(100svh-76px)] w-full bg-white px-5 pb-16 pt-10 text-black sm:px-10 sm:pt-14 lg:px-20">
+      {/* Subtle drifting 140px drafting grid + locked streaks, nodes & ticks */}
+      <GridShootingStars
+        gridSize={140}
+        gridStyle={WORK_GRID_STYLE}
+        palette={WORK_STAR_PALETTE}
+        count={7}
+        nodeCount={8}
+        tickCount={5}
+        horizontalBias={0.5}
+      />
+
       {/* Subtle vertical version stamp on right edge */}
       <span
         aria-hidden="true"
@@ -63,7 +80,7 @@ const ProjectsListing: React.FC = () => {
         2026 . Ver . 02
       </span>
 
-      <div className="mx-auto max-w-[1160px]">
+      <div className="relative z-[1] mx-auto max-w-[1160px]">
         {/* Header block matching anishdesignn.com/work */}
         <div className="grid grid-cols-1 items-center gap-6 pb-10 sm:pb-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
           <h1 className="font-mono text-[clamp(34px,5.2vw,60px)] font-medium uppercase leading-[1.02] tracking-[-0.04em] text-black">
@@ -96,30 +113,36 @@ const ProjectsListing: React.FC = () => {
               >
                 {/* Metallic paperclip clipped onto first card */}
                 {i === 0 && (
-                  <svg
-                    viewBox="0 0 80 44"
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -right-5 top-[26%] z-20 hidden h-9 w-16 rotate-[22deg] drop-shadow-sm transition-transform duration-500 group-hover:rotate-[28deg] md:block"
-                  >
-                    <path
-                      d="M6 20 C 6 10, 16 6, 26 6 L 62 6 C 72 6, 76 14, 76 22 C 76 30, 72 38, 62 38 L 22 38 C 16 38, 12 34, 12 28 C 12 22, 16 18, 22 18 L 56 18"
-                      fill="none"
-                      stroke="#C5C7CA"
-                      strokeWidth="3.2"
-                      strokeLinecap="round"
-                    />
-                    <path
-                      d="M6 20 C 6 10, 16 6, 26 6 L 62 6 C 72 6, 76 14, 76 22 C 76 30, 72 38, 62 38 L 22 38 C 16 38, 12 34, 12 28 C 12 22, 16 18, 22 18 L 56 18"
-                      fill="none"
-                      stroke="#6E7075"
-                      strokeWidth="1"
-                      strokeLinecap="round"
-                      opacity="0.45"
-                    />
-                  </svg>
+                  <span className="animate-zine-clip-sway pointer-events-none absolute -right-5 top-[26%] z-20 hidden h-9 w-16 md:block">
+                    <svg
+                      viewBox="0 0 80 44"
+                      aria-hidden="true"
+                      className="h-9 w-16 rotate-[22deg] drop-shadow-sm transition-transform duration-500 group-hover:rotate-[28deg]"
+                    >
+                      <path
+                        d="M6 20 C 6 10, 16 6, 26 6 L 62 6 C 72 6, 76 14, 76 22 C 76 30, 72 38, 62 38 L 22 38 C 16 38, 12 34, 12 28 C 12 22, 16 18, 22 18 L 56 18"
+                        fill="none"
+                        stroke="#C5C7CA"
+                        strokeWidth="3.2"
+                        strokeLinecap="round"
+                      />
+                      <path
+                        d="M6 20 C 6 10, 16 6, 26 6 L 62 6 C 72 6, 76 14, 76 22 C 76 30, 72 38, 62 38 L 22 38 C 16 38, 12 34, 12 28 C 12 22, 16 18, 22 18 L 56 18"
+                        fill="none"
+                        stroke="#6E7075"
+                        strokeWidth="1"
+                        strokeLinecap="round"
+                        opacity="0.45"
+                      />
+                    </svg>
+                  </span>
                 )}
 
-                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[20px] border border-black/[0.07] bg-[#F5F5F5] transition-transform duration-500 ease-out group-hover:-translate-y-1 sm:rounded-[24px]">
+                <div
+                  className={`relative aspect-[16/10] w-full overflow-hidden rounded-[20px] border border-black/[0.07] bg-[#F5F5F5] transition-transform duration-500 ease-out group-hover:-translate-y-1 sm:rounded-[24px] ${
+                    i % 2 === 0 ? "group-hover:rotate-[0.35deg]" : "group-hover:-rotate-[0.35deg]"
+                  }`}
+                >
                   <StoredImage
                     src={project.titleImageUrl}
                     alt={displayTitle}

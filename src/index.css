@@ -594,3 +594,679 @@ html {
     animation: none;
   }
 }
+
+/* Drafting-grid shooting star animations */
+@keyframes grid-star-travel-x {
+  0% {
+    opacity: 0;
+    transform: translate3d(var(--star-from), 0, 0);
+  }
+  8% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--star-to), 0, 0);
+  }
+}
+
+@keyframes grid-star-travel-y {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, var(--star-from), 0);
+  }
+  8% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, var(--star-to), 0);
+  }
+}
+
+.grid-shooting-star-x {
+  animation-name: grid-star-travel-x;
+  animation-timing-function: cubic-bezier(0.32, 0.48, 0.48, 0.94);
+  animation-fill-mode: both;
+  will-change: transform, opacity;
+}
+
+.grid-shooting-star-y {
+  animation-name: grid-star-travel-y;
+  animation-timing-function: cubic-bezier(0.32, 0.48, 0.48, 0.94);
+  animation-fill-mode: both;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grid-shooting-star-x,
+  .grid-shooting-star-y,
+  .zine-grid-breathe,
+  .grid-node-pulse,
+  .grid-tick-x,
+  .grid-tick-y,
+  .animate-zine-clip-sway {
+    animation: none !important;
+  }
+  .grid-shooting-star-x,
+  .grid-shooting-star-y,
+  .grid-node-pulse,
+  .grid-tick-x,
+  .grid-tick-y {
+    opacity: 0 !important;
+  }
+}
+
+/* Unified small living drift for the drafting grid + locked streaks/nodes */
+@keyframes zine-grid-breathe {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0);
+  }
+  25% {
+    transform: translate3d(7px, -4px, 0);
+  }
+  50% {
+    transform: translate3d(11px, 5px, 0);
+  }
+  75% {
+    transform: translate3d(-6px, 6px, 0);
+  }
+}
+
+.zine-grid-breathe {
+  animation: zine-grid-breathe 42s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Subtle crosshair pulses at exact grid intersections */
+@keyframes grid-node-pulse {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.55) rotate(0deg);
+  }
+  30% {
+    opacity: 0.58;
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+  65% {
+    opacity: 0.36;
+    transform: translate(-50%, -50%) scale(0.92) rotate(90deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5) rotate(90deg);
+  }
+}
+
+.grid-node-pulse {
+  animation-name: grid-node-pulse;
+  animation-timing-function: ease-in-out;
+  animation-fill-mode: both;
+  will-change: transform, opacity;
+}
+
+/* Quiet short drafting ticks crawling 1–2 cells along grid lines */
+@keyframes grid-tick-x {
+  0% {
+    opacity: 0;
+    transform: translate3d(var(--tick-from), 0, 0);
+  }
+  20%, 75% {
+    opacity: 0.42;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--tick-to), 0, 0);
+  }
+}
+
+@keyframes grid-tick-y {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, var(--tick-from), 0);
+  }
+  20%, 75% {
+    opacity: 0.42;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, var(--tick-to), 0);
+  }
+}
+
+.grid-tick-x {
+  animation-name: grid-tick-x;
+  animation-timing-function: ease-in-out;
+  animation-fill-mode: both;
+  will-change: transform, opacity;
+}
+
+.grid-tick-y {
+  animation-name: grid-tick-y;
+  animation-timing-function: ease-in-out;
+  animation-fill-mode: both;
+  will-change: transform, opacity;
+}
+
+/* Gentle breathing sway for clipped paperclips & masking tape */
+@keyframes zine-clip-sway {
+  0%, 100% {
+    transform: rotate(-1.8deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(1.8deg) translateY(-1.5px);
+  }
+}
+
+.animate-zine-clip-sway {
+  animation: zine-clip-sway 12s ease-in-out infinite;
+  transform-origin: center top;
+}
+
+/* Backpacker walking along the 01 WORK curve */
+@keyframes walker-bob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2.4px);
+  }
+}
+
+@keyframes walker-leg-a {
+  0%, 100% {
+    transform: rotate(-22deg);
+  }
+  50% {
+    transform: rotate(22deg);
+  }
+}
+
+@keyframes walker-leg-b {
+  0%, 100% {
+    transform: rotate(22deg);
+  }
+  50% {
+    transform: rotate(-22deg);
+  }
+}
+
+@keyframes walker-stick {
+  0%, 100% {
+    transform: rotate(-10deg);
+  }
+  50% {
+    transform: rotate(12deg);
+  }
+}
+
+@keyframes walker-scarf {
+  0%, 100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+}
+
+.animate-walker-bob {
+  animation: walker-bob 0.42s ease-in-out infinite;
+}
+
+.animate-walker-leg-a {
+  animation: walker-leg-a 0.84s ease-in-out infinite;
+}
+
+.animate-walker-leg-b {
+  animation: walker-leg-b 0.84s ease-in-out infinite;
+}
+
+.animate-walker-stick {
+  animation: walker-stick 0.84s ease-in-out infinite;
+}
+
+.animate-walker-scarf {
+  animation: walker-scarf 0.6s ease-in-out infinite;
+}
+
+/* Interactive purple cloud mascot */
+@keyframes mascot-breathe {
+  0%, 100% {
+    transform: scale(1, 1) translateY(0px);
+  }
+  50% {
+    transform: scale(1.035, 0.955) translateY(1px);
+  }
+}
+
+@keyframes mascot-hop {
+  0% {
+    transform: scale(1.08, 0.88) translateY(2px);
+  }
+  30% {
+    transform: scale(0.93, 1.09) translateY(-28px) rotate(-6deg);
+  }
+  55% {
+    transform: scale(1.02, 0.98) translateY(-10px) rotate(4deg);
+  }
+  78% {
+    transform: scale(1.07, 0.92) translateY(1px) rotate(-2deg);
+  }
+  100% {
+    transform: scale(1, 1) translateY(0px) rotate(0deg);
+  }
+}
+
+.animate-mascot-breathe {
+  animation: mascot-breathe 3.6s ease-in-out infinite;
+}
+
+.animate-mascot-hop {
+  animation: mascot-hop 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Synchronized multi-layer ground shadow beneath the 3 cloud lobes */
+@keyframes mascot-shadow-breathe {
+  0%, 100% {
+    transform: scaleX(1) scaleY(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scaleX(1.045) scaleY(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes mascot-shadow-hop {
+  0% {
+    transform: scaleX(1.12) scaleY(1.15);
+    opacity: 1;
+  }
+  30% {
+    transform: scaleX(0.56) scaleY(0.72);
+    opacity: 0.32;
+  }
+  55% {
+    transform: scaleX(0.82) scaleY(0.88);
+    opacity: 0.62;
+  }
+  78% {
+    transform: scaleX(1.1) scaleY(1.12);
+    opacity: 0.98;
+  }
+  100% {
+    transform: scaleX(1) scaleY(1);
+    opacity: 0.92;
+  }
+}
+
+.animate-mascot-shadow-breathe {
+  animation: mascot-shadow-breathe 3.6s ease-in-out infinite;
+}
+
+.animate-mascot-shadow-hop {
+  animation: mascot-shadow-hop 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Camera sticker interactive flash cover */
+@keyframes cam-star-cycle {
+  0%, 100% {
+    background-color: #ff622f;
+  }
+  20% {
+    background-color: #9bea2b;
+  }
+  40% {
+    background-color: #ff3d9a;
+  }
+  60% {
+    background-color: #9e7bff;
+  }
+  80% {
+    background-color: #ffc928;
+  }
+}
+
+@keyframes cam-flash-burst {
+  0% {
+    transform: translate(-50%, -50%) scale(0.18) rotate(0deg);
+    opacity: 0;
+  }
+  16% {
+    transform: translate(-50%, -50%) scale(1.15) rotate(12deg);
+    opacity: 0.96;
+  }
+  45% {
+    transform: translate(-50%, -50%) scale(2.05) rotate(24deg);
+    opacity: 0.48;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.8) rotate(36deg);
+    opacity: 0;
+  }
+}
+
+@keyframes cam-glint-twinkle {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(0.62) rotate(0deg);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.02) rotate(38deg);
+    opacity: 0.78;
+  }
+}
+
+@keyframes cam-star-pop {
+  0% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.09) rotate(-2deg);
+  }
+  65% {
+    transform: scale(0.98) rotate(1deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* Polaroids ejecting straight out of the camera lens */
+@keyframes cam-photo-eject-right {
+  0% {
+    transform: translate(-50%, -50%) scale(0.08) rotate(-24deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  64% {
+    transform: translate(234%, 38%) scale(1.06) rotate(10deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(222%, 46%) scale(1) rotate(7deg);
+    opacity: 1;
+  }
+}
+
+@keyframes cam-photo-eject-right-back {
+  0% {
+    transform: translate(-50%, -50%) scale(0.08) rotate(14deg);
+    opacity: 0;
+  }
+  24% {
+    opacity: 0.96;
+  }
+  70% {
+    transform: translate(190%, 20%) scale(0.95) rotate(-10deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(180%, 28%) scale(0.9) rotate(-8deg);
+    opacity: 1;
+  }
+}
+
+@keyframes cam-photo-eject-up {
+  0% {
+    transform: translate(-50%, -50%) scale(0.08) rotate(18deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  65% {
+    transform: translate(-126%, -132%) scale(1.05) rotate(-10deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-118%, -122%) scale(1) rotate(-7deg);
+    opacity: 1;
+  }
+}
+
+@keyframes cam-photo-eject-up-back {
+  0% {
+    transform: translate(-50%, -50%) scale(0.08) rotate(-16deg);
+    opacity: 0;
+  }
+  24% {
+    opacity: 0.96;
+  }
+  72% {
+    transform: translate(-64%, -154%) scale(0.92) rotate(10deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-58%, -144%) scale(0.88) rotate(8deg);
+    opacity: 1;
+  }
+}
+
+.animate-cam-star-cycle {
+  animation: cam-star-cycle 3.4s linear infinite;
+}
+
+.animate-cam-flash-burst {
+  animation: cam-flash-burst 0.56s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-cam-glint-twinkle {
+  animation: cam-glint-twinkle 2.2s ease-in-out infinite;
+}
+
+.animate-cam-star-pop {
+  animation: cam-star-pop 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-cam-photo-eject-right {
+  animation: cam-photo-eject-right 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-cam-photo-eject-right-back {
+  animation: cam-photo-eject-right-back 0.68s 0.06s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-cam-photo-eject-up {
+  animation: cam-photo-eject-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-cam-photo-eject-up-back {
+  animation: cam-photo-eject-up-back 0.66s 0.06s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Site preloader — kinetic zine collage entrance & 4-folder curtain exit */
+@keyframes preloader-letter-up {
+  0% {
+    transform: translateY(115%) rotate(4deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes preloader-sticker-slap {
+  0% {
+    transform: var(--slap-from, translateY(28px) scale(0.35) rotate(-18deg));
+    opacity: 0;
+  }
+  62% {
+    transform: var(--slap-over, translateY(-4px) scale(1.08) rotate(3deg));
+    opacity: 1;
+  }
+  100% {
+    transform: var(--slap-to, translateY(0) scale(1) rotate(0deg));
+    opacity: 1;
+  }
+}
+
+@keyframes preloader-sticker-float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(1.5deg);
+  }
+}
+
+@keyframes preloader-stamp-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes preloader-ready-stamp {
+  0% {
+    transform: scale(1.8) rotate(-18deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(0.95) rotate(-6deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(-7deg);
+    opacity: 1;
+  }
+}
+
+@keyframes preloader-blink {
+  0%, 42%, 48%, 100% {
+    transform: scaleY(1);
+  }
+  45% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes preloader-curtain-up {
+  0% {
+    transform: translate3d(0, 104%, 0);
+  }
+  40% {
+    transform: translate3d(0, 0%, 0);
+  }
+  60% {
+    transform: translate3d(0, 0%, 0);
+  }
+  100% {
+    transform: translate3d(0, -114%, 0);
+  }
+}
+
+@keyframes preloader-paper-exit {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes preloader-spark-pulse {
+  0%, 100% {
+    opacity: 0.28;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes preloader-exit-tuck {
+  0% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.92) translateY(-18px);
+    opacity: 0.25;
+  }
+}
+
+.animate-preloader-letter-up {
+  animation: preloader-letter-up 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-preloader-sticker-slap {
+  animation: preloader-sticker-slap 0.56s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-preloader-sticker-float {
+  animation: preloader-sticker-float 3.8s ease-in-out infinite;
+}
+
+.animate-preloader-stamp-spin {
+  animation: preloader-stamp-spin 11s linear infinite;
+}
+
+.animate-preloader-ready-stamp {
+  animation: preloader-ready-stamp 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-preloader-blink {
+  animation: preloader-blink 3.6s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.animate-preloader-curtain-up {
+  animation: preloader-curtain-up 0.96s cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+
+.animate-preloader-paper-exit {
+  animation: preloader-paper-exit 0.32s ease-out both;
+}
+
+.animate-preloader-spark-pulse {
+  animation: preloader-spark-pulse 2.2s ease-in-out infinite;
+}
+
+.animate-preloader-exit-tuck {
+  animation: preloader-exit-tuck 0.48s cubic-bezier(0.55, 0, 1, 0.45) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-walker-bob,
+  .animate-walker-leg-a,
+  .animate-walker-leg-b,
+  .animate-walker-stick,
+  .animate-walker-scarf,
+  .animate-mascot-breathe,
+  .animate-mascot-hop,
+  .animate-mascot-shadow-breathe,
+  .animate-mascot-shadow-hop,
+  .animate-cam-star-cycle,
+  .animate-cam-flash-burst,
+  .animate-cam-glint-twinkle,
+  .animate-cam-star-pop,
+  .animate-cam-photo-eject-right,
+  .animate-cam-photo-eject-right-back,
+  .animate-cam-photo-eject-up,
+  .animate-cam-photo-eject-up-back,
+  .animate-preloader-letter-up,
+  .animate-preloader-sticker-slap,
+  .animate-preloader-sticker-float,
+  .animate-preloader-stamp-spin,
+  .animate-preloader-ready-stamp,
+  .animate-preloader-blink,
+  .animate-preloader-curtain-up,
+  .animate-preloader-paper-exit,
+  .animate-preloader-spark-pulse,
+  .animate-preloader-exit-tuck {
+    animation: none !important;
+  }
+}

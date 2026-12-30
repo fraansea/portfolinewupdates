@@ -1,6 +1,22 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { playTick } from "@/lib/zineSound";
+import { GridShootingStars } from "@/components/GridShootingStars";
+import { FolderWalker } from "@/components/FolderWalker";
+import { PurpleMascot } from "@/components/PurpleMascot";
+import CameraSticker from "@/components/CameraSticker";
+
+const HOME_STAR_PALETTE = [
+  "24, 24, 28", // Charcoal Ink
+  "82, 82, 90", // Graphite
+  "128, 128, 136", // Soft Pencil Grey
+];
+
+const HOME_GRID_STYLE: React.CSSProperties = {
+  backgroundImage:
+    "linear-gradient(to right, rgba(0,0,0,0.055) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,0.055) 1px, transparent 1px), linear-gradient(to right, rgba(0,0,0,0.032) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,0.032) 1px, transparent 1px)",
+  backgroundSize: "48px 48px, 48px 48px, 192px 192px, 192px 192px",
+};
 
 const WORK_PRINTS = [
   "/projects/function-world/mockup-cover.png",
@@ -144,13 +160,19 @@ const SquiggleUnderline: React.FC<{ color?: string }> = ({ color = "#000" }) => 
   </svg>
 );
 
+const WORK_TOP_DESKTOP =
+  "M0 80 L122 80 C 176 80, 184 4, 240 4 L668 4 C 724 4, 732 80, 786 80 L1440 80";
+const WORK_TOP_MOBILE =
+  "M0 40 L20 40 C 34 40, 36 4, 52 4 L158 4 C 174 4, 176 40, 190 40 L400 40";
+
 /** Reusable curved filing-folder tab SVG matching exact Figma 390w & 1440w geometry */
 const FolderTabBump: React.FC<{
   color: string;
   align: "left" | "right";
   wide?: boolean;
   mobileStep: 0 | 1 | 2 | 3;
-}> = ({ color, align, wide = false, mobileStep }) => {
+  overlay?: React.ReactNode;
+}> = ({ color, align, wide = false, mobileStep, overlay }) => {
   // Exact diagonal cascade from Figma 390w default (node 1:1220)
   const mobilePaths: Record<0 | 1 | 2 | 3, string> = {
     0: "M0 44 L0 40 L20 40 C 34 40, 36 4, 52 4 L158 4 C 174 4, 176 40, 190 40 L400 40 L400 44 Z",
@@ -160,33 +182,36 @@ const FolderTabBump: React.FC<{
   };
 
   return (
-    <div className="relative h-[40px] w-full overflow-hidden md:h-[58px] xl:h-[82px]">
-      {/* Exact Figma 1440w curve proportions */}
-      <svg
-        viewBox="0 0 1440 84"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-        className="hidden h-full w-full md:block"
-        style={{ transform: align === "right" ? "scaleX(-1)" : undefined }}
-      >
-        <path
-          d={
-            wide
-              ? "M0 84 L0 80 L118 80 C 172 80, 180 4, 236 4 L728 4 C 784 4, 792 80, 846 80 L1440 80 L1440 84 Z"
-              : "M0 84 L0 80 L122 80 C 176 80, 184 4, 240 4 L668 4 C 724 4, 732 80, 786 80 L1440 80 L1440 84 Z"
-          }
-          fill={color}
-        />
-      </svg>
-      {/* Mobile 4-step diagonal cascade */}
-      <svg
-        viewBox="0 0 400 44"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-        className="block h-full w-full md:hidden"
-      >
-        <path d={mobilePaths[mobileStep]} fill={color} />
-      </svg>
+    <div className="relative h-[40px] w-full md:h-[58px] xl:h-[82px]">
+      <div className="h-full w-full overflow-hidden">
+        {/* Exact Figma 1440w curve proportions */}
+        <svg
+          viewBox="0 0 1440 84"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+          className="hidden h-full w-full md:block"
+          style={{ transform: align === "right" ? "scaleX(-1)" : undefined }}
+        >
+          <path
+            d={
+              wide
+                ? "M0 84 L0 80 L118 80 C 172 80, 180 4, 236 4 L728 4 C 784 4, 792 80, 846 80 L1440 80 L1440 84 Z"
+                : "M0 84 L0 80 L122 80 C 176 80, 184 4, 240 4 L668 4 C 724 4, 732 80, 786 80 L1440 80 L1440 84 Z"
+            }
+            fill={color}
+          />
+        </svg>
+        {/* Mobile 4-step diagonal cascade */}
+        <svg
+          viewBox="0 0 400 44"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+          className="block h-full w-full md:hidden"
+        >
+          <path d={mobilePaths[mobileStep]} fill={color} />
+        </svg>
+      </div>
+      {overlay}
     </div>
   );
 };
@@ -263,14 +288,15 @@ export const Index: React.FC = () => {
   const [scrollCount, setScrollCount] = useState(0);
   const [popItems, setPopItems] = useState<GridPopItem[]>([
     { id: 1, entry: POP_DECK[1], x: 18, y: 48, rot: -10, isStatic: true },
-    { id: 2, entry: POP_DECK[3], x: 84, y: 46, rot: 12, isStatic: true },
-    { id: 3, entry: POP_DECK[0], x: 64, y: 48, rot: -5, isStatic: true },
+    { id: 2, entry: POP_DECK[3], x: 76, y: 34, rot: 12, isStatic: true },
+    { id: 3, entry: POP_DECK[0], x: 60, y: 48, rot: -5, isStatic: true },
   ]);
   const popSeqRef = useRef(0);
   const popIdRef = useRef(10);
   const lastSpawnRef = useRef(0);
   const lastDragPointRef = useRef<{ x: number; y: number } | null>(null);
   const didDragRef = useRef(false);
+  const deskRef = useRef<HTMLDivElement>(null);
   const timersRef = useRef<number[]>([]);
   const [time, setTime] = useState(() =>
     new Intl.DateTimeFormat("en-GB", {
@@ -365,20 +391,30 @@ export const Index: React.FC = () => {
         setParallax({ x: 0, y: 0 });
       }}
       className="relative flex min-h-[calc(100svh-64px)] w-full flex-col justify-end overflow-x-clip bg-[#F5F5F5] md:h-[calc(100svh-76px)] md:overflow-hidden"
-      style={{
-        backgroundImage:
-          "linear-gradient(to right, rgba(0,0,0,0.055) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,0.055) 1px, transparent 1px), linear-gradient(to right, rgba(0,0,0,0.032) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,0.032) 1px, transparent 1px)",
-        backgroundSize: "48px 48px, 48px 48px, 192px 192px, 192px 192px",
-      }}
     >
-      {/* Paper grain overlay kept separate so the drafting grid stays crisp */}
+      {/* Paper grain overlay kept separate so the drifting drafting grid stays crisp */}
       <div
         aria-hidden="true"
         className="zine-grain pointer-events-none absolute inset-0 z-0 opacity-75"
       />
 
+      {/* Subtle drifting 48px/192px drafting grid + locked streaks, nodes & ticks */}
+      <GridShootingStars
+        gridSize={48}
+        gridStyle={HOME_GRID_STYLE}
+        palette={HOME_STAR_PALETTE}
+        count={6}
+        nodeCount={8}
+        tickCount={5}
+        horizontalBias={0.62}
+        focusRef={deskRef}
+        focusBottomBleed={52}
+        className="z-[1]"
+      />
+
       {/* Upper gridded desk zone (~204px mobile / ~184–220px desktop) */}
       <div
+        ref={deskRef}
         onPointerDown={(e) => {
           if ((e.target as HTMLElement).closest("a")) return;
           didDragRef.current = false;
@@ -556,7 +592,22 @@ export const Index: React.FC = () => {
                 : "drop-shadow(0 -2px 6px rgba(0,0,0,0.04))",
           }}
         >
-          <FolderTabBump color="#FF7E4D" align="left" mobileStep={0} />
+          <FolderTabBump
+            color="#FF7E4D"
+            align="left"
+            mobileStep={0}
+            overlay={
+              <>
+                <FolderWalker
+                  desktopPath={WORK_TOP_DESKTOP}
+                  mobilePath={WORK_TOP_MOBILE}
+                  minProgress={0.03}
+                  maxProgress={0.74}
+                />
+                <PurpleMascot parallax={parallax} />
+              </>
+            }
+          />
           <div className="relative -mt-[1px] bg-[#FF7E4D] px-4 pb-[38px] md:px-0 md:pb-[74px] xl:pb-[102px]">
             <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[99%] h-[160px] bg-[#FF7E4D]" />
 
@@ -664,7 +715,7 @@ export const Index: React.FC = () => {
           }}
         >
           <FolderTabBump color="#FFF5B5" align="right" wide mobileStep={1} />
-          <div className="relative -mt-[1px] bg-[#FFF5B5] px-4 pb-[36px] md:px-0 md:pb-[74px] xl:pb-[102px]">
+          <div className="relative -mt-[1px] bg-[#FFF5B5] px-4 pb-[36px] md:px-0 md:pb-[92px] xl:pb-[126px]">
             <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[99%] h-[160px] bg-[#FFF5B5]" />
 
             {/* Mobile 390w exact Figma layout */}
@@ -684,18 +735,17 @@ export const Index: React.FC = () => {
                   <div className="mt-0.5 text-black/55">THRISSUR / IN</div>
                 </div>
 
-                <span className="mr-4 inline-flex h-10 w-10 items-center justify-center rounded-[12px] border-[1.8px] border-black bg-[#FF7E4D] shadow-[3px_3px_0_#000]">
-                  <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="#000" strokeWidth="2.1">
-                    <path d="M4 8h3l2-3h6l2 3h3a1 1 0 011 1v9a1 1 0 01-1 1H4a1 1 0 01-1-1V9a1 1 0 011-1z" />
-                    <circle cx="12" cy="13.5" r="3.2" />
-                  </svg>
-                </span>
+                <CameraSticker
+                  active={hovered === 1}
+                  popDirection="up-left"
+                  className="-mt-4 mb-0.5 mr-1 w-[78px] rotate-[6deg]"
+                />
               </div>
             </div>
 
             {/* Desktop 1024w / 1440w exact Figma alignment */}
             <div className="relative mx-auto hidden h-[34px] max-w-[1440px] md:block">
-              <div className="absolute left-[54%] top-[-40px] z-10 flex flex-col items-start xl:top-[-56px]">
+              <div className="absolute left-[54%] top-[-44px] z-10 flex flex-col items-start xl:top-[-60px]">
                 <span className="flex items-baseline gap-4 font-mono text-[clamp(26px,3.4vw,49px)] font-normal uppercase leading-none tracking-[-0.05em]">
                   <span>02</span>
                   <span className="relative inline-block">
@@ -704,15 +754,14 @@ export const Index: React.FC = () => {
                   </span>
                 </span>
 
-                {/* Coral camera icon badge + tilted white tag tucked tightly underneath */}
-                <div className="-ml-3 mt-2 flex items-center gap-2.5 xl:-ml-4 xl:mt-3">
-                  <span className="inline-flex h-[44px] w-[44px] items-center justify-center rounded-[12px] border-[1.8px] border-black bg-[#FF7E4D] shadow-[3px_3px_0_#000] transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-110 xl:h-[56px] xl:w-[56px] xl:rounded-[14px]">
-                    <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="#000" strokeWidth="2">
-                      <path d="M4 8h3l2-3h6l2 3h3a1 1 0 011 1v9a1 1 0 01-1 1H4a1 1 0 01-1-1V9a1 1 0 011-1z" />
-                      <circle cx="12" cy="13.5" r="3.2" />
-                    </svg>
-                  </span>
-                  <div className="rotate-[10deg] border border-black/15 bg-white px-3 py-1.5 text-[7px] font-semibold uppercase leading-[1.3] tracking-[0.04em] text-black shadow-[0_6px_14px_rgba(0,0,0,0.1)] transition-transform duration-300 group-hover:rotate-[15deg]">
+                {/* Hand-holding-camera die-cut sticker + tilted white tag tucked cleanly below 02 */}
+                <div className="-ml-2 mt-1.5 flex items-start gap-2.5 lg:-ml-3 lg:mt-2 xl:-ml-4 xl:mt-2.5">
+                  <CameraSticker
+                    active={hovered === 1}
+                    popDirection="right"
+                    className="w-[78px] -rotate-[6deg] transition-transform duration-300 group-hover:-rotate-[10deg] group-hover:scale-105 lg:w-[92px] xl:w-[106px]"
+                  />
+                  <div className="mt-5 rotate-[10deg] border border-black/15 bg-white px-3 py-1.5 text-[7px] font-semibold uppercase leading-[1.3] tracking-[0.04em] text-black shadow-[0_6px_14px_rgba(0,0,0,0.1)] transition-transform duration-300 group-hover:rotate-[14deg] lg:mt-6 xl:mt-7">
                     <div>96 FRAMES · RAW</div>
                     <div>PHOTO GALLERY</div>
                     <div className="mt-0.5 text-black/55">THRISSUR / IN</div>

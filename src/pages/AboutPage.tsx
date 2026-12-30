@@ -2,6 +2,19 @@ import React, { useState } from "react";
 import { ArrowUpRight, Coffee, Download } from "lucide-react";
 import { Link } from "react-router-dom";
 import { playTick } from "@/lib/zineSound";
+import { GridShootingStars } from "@/components/GridShootingStars";
+
+const ABOUT_STAR_PALETTE = [
+  "24, 24, 28", // Charcoal Ink
+  "82, 82, 90", // Graphite
+  "128, 128, 136", // Soft Pencil Grey
+];
+
+const ABOUT_GRID_STYLE: React.CSSProperties = {
+  backgroundImage:
+    "linear-gradient(to right, rgba(0,0,0,0.038) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,0.038) 1px, transparent 1px)",
+  backgroundSize: "140px 140px",
+};
 
 const AVATAR_URL =
   "https://cdn.builder.io/api/v1/image/assets/75b8460b6ce84d6296a26b9d9db8bac5/b284fec22e4056f40d299282ece95dba8a6e297f?placeholderIfAbsent=true";
@@ -72,14 +85,18 @@ export const AboutPage: React.FC = () => {
   const [stickerPeeled, setStickerPeeled] = useState(false);
 
   return (
-    <section
-      className="relative w-full bg-white text-black"
-      style={{
-        backgroundImage:
-          "linear-gradient(to right, rgba(0,0,0,0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,0.035) 1px, transparent 1px)",
-        backgroundSize: "140px 140px",
-      }}
-    >
+    <section className="relative w-full bg-white text-black">
+      {/* Subtle drifting 140px drafting grid + locked streaks, nodes & ticks */}
+      <GridShootingStars
+        gridSize={140}
+        gridStyle={ABOUT_GRID_STYLE}
+        palette={ABOUT_STAR_PALETTE}
+        count={7}
+        nodeCount={8}
+        tickCount={5}
+        horizontalBias={0.5}
+      />
+
       {/* Visually hidden page heading for accessibility */}
       <h1 className="sr-only">About Francis Gigi</h1>
 
@@ -93,7 +110,7 @@ export const AboutPage: React.FC = () => {
       </span>
 
       {/* Above-the-fold hero matching anishdesignn.com/about */}
-      <div className="mx-auto grid min-h-[min(calc(100svh-76px),840px)] max-w-[1200px] grid-cols-1 items-center gap-14 px-6 py-14 sm:px-10 md:py-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12 lg:px-14">
+      <div className="relative z-[1] mx-auto grid min-h-[min(calc(100svh-76px),840px)] max-w-[1200px] grid-cols-1 items-center gap-14 px-6 py-14 sm:px-10 md:py-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12 lg:px-14">
         {/* Left: Scrapbook taped photo collage */}
         <div className="relative mx-auto w-full max-w-[340px] select-none sm:max-w-[370px]">
           {/* Off-white backing paper sheet */}
@@ -375,7 +392,7 @@ export const AboutPage: React.FC = () => {
       </div>
 
       {/* Below-the-fold details (Experience, Skills, Certs, Footer) in matching graph-grid zine style */}
-      <div className="mx-auto max-w-[1160px] px-6 pb-16 sm:px-10 lg:px-14">
+      <div className="relative z-[1] mx-auto max-w-[1160px] px-6 pb-16 sm:px-10 lg:px-14">
         {/* Experience ledger */}
         <div className="border-t border-black/15 pt-14">
           <div className="flex flex-wrap items-end justify-between gap-3">

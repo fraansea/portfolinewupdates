@@ -4,6 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ScrollToTop } from "./components/ScrollToTop";
+import { SitePreloader } from "./components/SitePreloader";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import LenisProvider from "./providers/LenisProvider";
@@ -23,6 +24,7 @@ const App = () => (
       <TooltipProvider>
         <Toaster />
         <Sonner />
+        <SitePreloader />
         <BrowserRouter>
           <ScrollToTop />
           <Routes>
