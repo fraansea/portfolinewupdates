@@ -5,6 +5,8 @@ import { GridShootingStars } from "@/components/GridShootingStars";
 import { FolderWalker } from "@/components/FolderWalker";
 import { PurpleMascot } from "@/components/PurpleMascot";
 import CameraSticker from "@/components/CameraSticker";
+import ContactSticker from "@/components/ContactSticker";
+import AboutBadge from "@/components/AboutBadge";
 
 const HOME_STAR_PALETTE = [
   "24, 24, 28", // Charcoal Ink
@@ -289,6 +291,7 @@ export const Index: React.FC = () => {
   const [parallax, setParallax] = useState({ x: 0, y: 0 });
   const [scrollCount, setScrollCount] = useState(0);
   const [popItems, setPopItems] = useState<GridPopItem[]>([]);
+  const [popsExiting, setPopsExiting] = useState(false);
   const popSeqRef = useRef(0);
   const popIdRef = useRef(10);
   const lastSpawnRef = useRef(0);
@@ -296,6 +299,8 @@ export const Index: React.FC = () => {
   const didDragRef = useRef(false);
   const deskRef = useRef<HTMLDivElement>(null);
   const idleTimerRef = useRef<number | null>(null);
+  const exitTimerRef = useRef<number | null>(null);
+  const popsExitingRef = useRef(false);
   const [time, setTime] = useState(() =>
     new Intl.DateTimeFormat("en-GB", {
       timeZone: "Asia/Kolkata",
@@ -305,23 +310,50 @@ export const Index: React.FC = () => {
     }).format(new Date()),
   );
 
+  const cancelExit = useCallback(() => {
+    if (exitTimerRef.current !== null) {
+      window.clearTimeout(exitTimerRef.current);
+      exitTimerRef.current = null;
+    }
+    if (popsExitingRef.current) {
+      popsExitingRef.current = false;
+      setPopsExiting(false);
+    }
+  }, []);
+
+  const startExit = useCallback(() => {
+    if (popsExitingRef.current) return;
+    popsExitingRef.current = true;
+    setPopsExiting(true);
+    exitTimerRef.current = window.setTimeout(() => {
+      exitTimerRef.current = null;
+      popsExitingRef.current = false;
+      setPopsExiting(false);
+      setPopItems([]);
+    }, 540);
+  }, []);
+
   const clearPopsNow = useCallback(() => {
     if (idleTimerRef.current !== null) {
       window.clearTimeout(idleTimerRef.current);
       idleTimerRef.current = null;
     }
-    setPopItems([]);
-  }, []);
+    startExit();
+  }, [startExit]);
 
-  const scheduleIdleClear = useCallback((delayMs = 350) => {
-    if (idleTimerRef.current !== null) {
-      window.clearTimeout(idleTimerRef.current);
-    }
-    idleTimerRef.current = window.setTimeout(() => {
-      idleTimerRef.current = null;
-      setPopItems([]);
-    }, delayMs);
-  }, []);
+  const scheduleIdleClear = useCallback(
+    (delayMs = 350) => {
+      cancelExit();
+      if (idleTimerRef.current !== null) {
+        window.clearTimeout(idleTimerRef.current);
+      }
+      idleTimerRef.current = window.setTimeout(() => {
+        idleTimerRef.current = null;
+        startExit();
+      }, delayMs);
+    },
+    [cancelExit, startExit],
+  );
 
   const spawnPop = useCallback(
     (count = 1, customCoords?: { x: number; y: number }, clearAfterMs = 350) => {
@@ -379,6 +411,10 @@ export const Index: React.FC = () => {
       if (idleTimerRef.current !== null) {
         window.clearTimeout(idleTimerRef.current);
         idleTimerRef.current = null;
+      }
+      if (exitTimerRef.current !== null) {
+        window.clearTimeout(exitTimerRef.current);
+        exitTimerRef.current = null;
       }
     };
   }, [clearPopsNow, scheduleIdleClear, spawnPop]);
@@ -542,11 +578,12 @@ export const Index: React.FC = () => {
 
         {/* Dedicated pop-up zone strictly below status pills */}
         <div className="pointer-events-none relative min-h-[96px] w-full flex-1 overflow-visible md:min-h-[82px]">
-          {popItems.map((pop) => {
+          {popItems.map((pop, idx) => {
             const style: React.CSSProperties = {
               left: `${pop.x}%`,
               top: `${pop.y}%`,
               ["--pop-rot" as string]: `${pop.rot}deg`,
+              animationDelay: popsExiting ? `${Math.min(idx * 22, 110)}ms` : undefined,
               transform: pop.isStatic
                 ? `translate(-50%, -50%) rotate(${pop.rot}deg)`
                 : undefined,
@@ -558,7 +595,11 @@ export const Index: React.FC = () => {
                   key={pop.id}
                   style={style}
                   className={`pointer-events-none absolute z-10 select-none ${
-                    pop.isStatic ? "opacity-95" : "zine-grid-pop"
+                    pop.isStatic
+                      ? "opacity-95"
+                      : popsExiting
+                        ? "zine-grid-pop-exit"
+                        : "zine-grid-pop"
                   }`}
                 >
                   <div className={pop.isStatic ? "animate-zine-float" : undefined}>
@@ -585,8 +626,14 @@ export const Index: React.FC = () => {
                   playTick(600);
                 }}
                 style={style}
-                className={`pointer-events-auto absolute z-10 block overflow-hidden rounded-[6px] border-[1.5px] border-black bg-[#FFFEFA] p-1 shadow-[4px_5px_0_rgba(0,0,0,0.85)] transition-shadow hover:z-30 hover:shadow-[6px_7px_0_#000] ${widthClass} ${
-                  pop.isStatic ? "opacity-95" : "zine-grid-pop"
+                className={`absolute z-10 block overflow-hidden rounded-[6px] border-[1.5px] border-black bg-[#FFFEFA] p-1 shadow-[4px_5px_0_rgba(0,0,0,0.85)] transition-shadow hover:z-30 hover:shadow-[6px_7px_0_#000] ${widthClass} ${
+                  popsExiting ? "pointer-events-none" : "pointer-events-auto"
+                } ${
+                  pop.isStatic
+                    ? "opacity-95"
+                    : popsExiting
+                      ? "zine-grid-pop-exit"
+                      : "zine-grid-pop"
                 }`}
               >
                 <div className={`${ratioClass} w-full overflow-hidden rounded-[3px] bg-neutral-100`}>
@@ -846,19 +893,7 @@ export const Index: React.FC = () => {
               </span>
 
               <div className="mt-2.5 flex items-center justify-between px-4">
-                <div className="relative inline-flex rotate-[-4deg] items-center justify-center">
-                  <svg viewBox="0 0 110 64" className="h-[42px] w-[82px]" aria-hidden="true">
-                    <polygon
-                      points="55,2 66,14 84,8 84,22 104,26 92,38 100,52 78,50 68,62 55,52 42,62 32,50 10,52 18,38 6,26 26,22 26,8 44,14"
-                      fill="#C4FF72"
-                      stroke="#000"
-                      strokeWidth="1.6"
-                    />
-                  </svg>
-                  <span className="absolute font-mono text-[7.5px] font-bold uppercase tracking-[0.04em] text-black">
-                    B.Tech CS
-                  </span>
-                </div>
+                <AboutBadge active={hovered === 2} compact />
 
                 {/* Mini taped Polaroid portrait right side */}
                 <div className="relative mr-3 w-[64px]">
@@ -866,9 +901,13 @@ export const Index: React.FC = () => {
                     aria-hidden="true"
                     className="pointer-events-none absolute -left-2.5 top-2 z-20 h-8 w-3.5 rotate-[6deg] bg-[#E8E4DA]/90 shadow-sm"
                   />
-                  <div className="relative flex h-[60px] w-full items-center gap-1 rounded-[2px] border border-black/15 bg-[#F3EEDB] p-1 shadow-[0_8px_16px_rgba(0,0,0,0.16)]">
+                  <div className="relative flex h-[60px] w-full items-center gap-1 rounded-[2px] border border-black/15 bg-[#F3EEDB] p-1 shadow-[0_8px_16px_rgba(0,0,0,0.16)] transition-transform duration-300 group-hover:-rotate-[4deg] group-hover:scale-105">
                     <div className="h-full w-[78%] overflow-hidden border border-black/15 bg-black">
-                      <img src={AVATAR_URL} alt="Francis Gigi portrait" className="h-full w-full object-cover object-top grayscale" />
+                      <img
+                        src={AVATAR_URL}
+                        alt="Francis Gigi portrait"
+                        className="h-full w-full object-cover object-top grayscale transition-all duration-500 group-hover:grayscale-0"
+                      />
                     </div>
                     <span className="font-hand text-[6.5px] leading-none text-black/60" style={{ writingMode: "vertical-rl" }}>
                       Thrissur
@@ -888,25 +927,13 @@ export const Index: React.FC = () => {
                 </span>
               </span>
 
-              {/* Acid-lime jagged B.Tech CS sticker right beneath 03 */}
+              {/* Interactive acid-lime B.Tech CS starburst sprouting bio chips */}
               <div className="absolute left-[14.5%] top-[2px] z-20 flex items-center gap-3 xl:top-[8px]">
-                <div className="relative inline-flex rotate-[-3deg] items-center justify-center transition-transform duration-300 group-hover:rotate-[5deg] group-hover:scale-105">
-                  <svg viewBox="0 0 110 64" className="h-[46px] w-[88px] xl:h-[58px] xl:w-[108px]" aria-hidden="true">
-                    <polygon
-                      points="55,2 66,14 84,8 84,22 104,26 92,38 100,52 78,50 68,62 55,52 42,62 32,50 10,52 18,38 6,26 26,22 26,8 44,14"
-                      fill="#C4FF72"
-                      stroke="#000"
-                      strokeWidth="1.6"
-                    />
-                  </svg>
-                  <span className="absolute font-mono text-[8px] font-bold uppercase tracking-[0.04em] text-black xl:text-[8.5px]">
-                    B.Tech CS
-                  </span>
-                </div>
+                <AboutBadge active={hovered === 2} />
               </div>
 
-              {/* Taped Polaroid Portrait with Corner Peel — aligned straight below 01 poster at 38%! */}
-              <div className="zine-peel-card absolute left-[38%] top-[-62px] z-20 w-[124px] xl:top-[-88px] xl:w-[160px]">
+              {/* Taped Polaroid Portrait with Corner Peel & subtle tilt/color reveal */}
+              <div className="zine-peel-card absolute left-[38%] top-[-62px] z-20 w-[124px] transition-transform duration-500 ease-out group-hover:-rotate-[2deg] group-hover:scale-[1.03] xl:top-[-88px] xl:w-[160px]">
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute -left-3.5 top-2.5 z-30 h-12 w-5 rotate-[6deg] bg-[#E8E4DA]/90 shadow-sm xl:-left-4 xl:top-3 xl:h-16 xl:w-6"
@@ -920,7 +947,11 @@ export const Index: React.FC = () => {
 
                   <div className="zine-peel-img relative flex h-full w-full items-center gap-1.5 bg-[#F3EEDB] p-3">
                     <div className="h-full w-[76%] overflow-hidden border border-black/15 bg-black">
-                      <img src={AVATAR_URL} alt="Francis Gigi portrait" className="h-full w-full object-cover object-top grayscale" />
+                      <img
+                        src={AVATAR_URL}
+                        alt="Francis Gigi portrait"
+                        className="h-full w-full object-cover object-top grayscale transition-all duration-700 ease-out group-hover:scale-[1.04] group-hover:grayscale-0"
+                      />
                     </div>
                     <span className="font-hand text-[11px] leading-none text-black/65" style={{ writingMode: "vertical-rl" }}>
                       Thrissur · Kerala
@@ -968,12 +999,11 @@ export const Index: React.FC = () => {
               </span>
 
               <div className="mt-4 flex items-center justify-between px-4">
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-full border-[1.6px] border-black bg-[#CAE5F0] text-black shadow-[2px_2px_0_#000]">
-                  <svg viewBox="0 0 36 36" className="h-6 w-6" fill="none" stroke="#000" strokeWidth="1.8">
-                    <circle cx="14" cy="15" r="6" />
-                    <circle cx="22" cy="20" r="6" fill="#CAE5F0" />
-                  </svg>
-                </span>
+                <ContactSticker
+                  active={hovered === 3}
+                  popDirection="up-right"
+                  className="h-12 w-12"
+                />
 
                 <DualStamp compact />
               </div>
@@ -999,13 +1029,14 @@ export const Index: React.FC = () => {
                 </span>
               </span>
 
-              {/* Scalloped blue sticker directly under 04 left */}
-              <span className="absolute left-[54%] top-[18px] inline-flex h-[68px] w-[68px] items-center justify-center rounded-full border-[1.8px] border-black bg-[#CAE5F0] text-black shadow-[3px_3px_0_#000] transition-transform duration-300 group-hover:rotate-6 group-hover:scale-110">
-                <svg viewBox="0 0 36 36" className="h-8 w-8" fill="none" stroke="#000" strokeWidth="1.8">
-                  <circle cx="14" cy="15" r="6" />
-                  <circle cx="22" cy="20" r="6" fill="#CAE5F0" />
-                </svg>
-              </span>
+              {/* Interactive blue mail badge directly under 04 left — opens & pops airmail cards on hover/tap */}
+              <div className="absolute left-[54%] top-[18px]">
+                <ContactSticker
+                  active={hovered === 3}
+                  popDirection="left"
+                  className="h-[68px] w-[68px]"
+                />
+              </div>
 
               {/* Dual airmail stamp bottom-right under Contact */}
               <div className="absolute left-[72%] top-[24px]">

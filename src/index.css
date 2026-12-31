@@ -330,13 +330,32 @@
   will-change: transform, opacity;
 }
 
+@keyframes zine-grid-pop-exit {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) translate3d(0, 0, 0) scale(1)
+      rotate(var(--pop-rot, 0deg));
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate3d(0, -18px, 0) scale(0.76)
+      rotate(calc(var(--pop-rot, 0deg) + 6deg));
+  }
+}
+
+.zine-grid-pop-exit {
+  animation: zine-grid-pop-exit 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-zine-wobble,
   .animate-zine-spin-slow,
   .animate-zine-float,
   .zine-folder-in,
   .zine-tab-enter,
-  .zine-grid-pop {
+  .zine-grid-pop,
+  .zine-grid-pop-exit {
     animation: none !important;
   }
 }
@@ -1229,6 +1248,169 @@ html {
   animation: preloader-exit-tuck 0.48s cubic-bezier(0.55, 0, 1, 0.45) both;
 }
 
+/* Contact sticker — origami paper airplane loop-de-loop dispatch */
+@keyframes contact-seal-cycle {
+  0%, 100% {
+    background-color: #ff622f;
+  }
+  25% {
+    background-color: #c4ff72;
+  }
+  50% {
+    background-color: #ff3d9a;
+  }
+  75% {
+    background-color: #b7a6f6;
+  }
+}
+
+@keyframes contact-ring-burst {
+  0% {
+    transform: translate(-50%, -50%) scale(0.88);
+    opacity: 0.78;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.95);
+    opacity: 0;
+  }
+}
+
+@keyframes contact-badge-pop {
+  0% {
+    transform: scale(1);
+  }
+  28% {
+    transform: scale(1.13) rotate(-6deg);
+  }
+  65% {
+    transform: scale(0.96) rotate(3deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes contact-trail-draw {
+  0% {
+    stroke-dashoffset: 100;
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.75;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.65;
+  }
+}
+
+@keyframes contact-plane-fly {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  8% {
+    opacity: 1;
+    transform: scale(0.95);
+  }
+  88% {
+    transform: scale(1.08);
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes contact-plane-hover {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes contact-note-pop {
+  0% {
+    transform: translate(-50%, 10px) scale(0.45) rotate(-10deg);
+    opacity: 0;
+  }
+  68% {
+    transform: translate(-50%, -3px) scale(1.06) rotate(-2deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, 0) scale(1) rotate(-3deg);
+    opacity: 1;
+  }
+}
+
+@keyframes contact-spark-twinkle {
+  0% {
+    transform: scale(0) rotate(0deg);
+    opacity: 0;
+  }
+  45% {
+    transform: scale(1.15) rotate(35deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.85) rotate(70deg);
+    opacity: 0.75;
+  }
+}
+
+.animate-contact-seal-cycle {
+  animation: contact-seal-cycle 3.2s linear infinite;
+}
+
+.animate-contact-ring-burst {
+  animation: contact-ring-burst 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-contact-badge-pop {
+  animation: contact-badge-pop 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-contact-trail-draw {
+  animation: contact-trail-draw 0.88s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-contact-plane-fly {
+  animation: contact-plane-fly 0.92s cubic-bezier(0.32, 0.04, 0.2, 1) both;
+}
+
+.animate-contact-plane-hover {
+  animation: contact-plane-hover 2.4s ease-in-out infinite;
+}
+
+.animate-contact-note-pop {
+  animation: contact-note-pop 0.42s 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-contact-spark-twinkle {
+  animation: contact-spark-twinkle 0.6s both;
+}
+
+/* About badge — minimal masked label swap */
+@keyframes about-label-in {
+  0% {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-about-label-in {
+  animation: about-label-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-walker-bob,
   .animate-walker-leg-a,
@@ -1256,7 +1438,16 @@ html {
   .animate-preloader-curtain-up,
   .animate-preloader-paper-exit,
   .animate-preloader-spark-pulse,
-  .animate-preloader-exit-tuck {
+  .animate-preloader-exit-tuck,
+  .animate-contact-seal-cycle,
+  .animate-contact-ring-burst,
+  .animate-contact-badge-pop,
+  .animate-contact-trail-draw,
+  .animate-contact-plane-fly,
+  .animate-contact-plane-hover,
+  .animate-contact-note-pop,
+  .animate-contact-spark-twinkle,
+  .animate-about-label-in {
     animation: none !important;
   }
 }
